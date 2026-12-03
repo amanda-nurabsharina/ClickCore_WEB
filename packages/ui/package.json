@@ -5,6 +5,12 @@
   "main": "./src/index.tsx",
   "types": "./src/index.tsx",
   "peerDependencies": {
+    "next": ">=15.0.0",
     "react": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19",
+    "next": "15.2.4",
+    "react": "19.0.0"
   }
 }
