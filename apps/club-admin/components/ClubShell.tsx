@@ -1,0 +1,55 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
+import { AdminShell, NavItem } from "@clickcore/ui";
+import { apiFetch } from "@clickcore/api-client";
+
+const CLUB_NAV: NavItem[] = [
+  { group: "UTAMA", href: "/", label: "Dashboard Klub" },
+  { group: "UTAMA", href: "/onboarding", label: "Wizard Onboarding" },
+  { group: "KLUB & TIME TRIAL", href: "/members", label: "Anggota & Import" },
+  { group: "KLUB & TIME TRIAL", href: "/coaches", label: "Pelatih & Payroll" },
+  { group: "KLUB & TIME TRIAL", href: "/time-trials", label: "Time Trial" },
+  { group: "KLUB & TIME TRIAL", href: "/reports", label: "Raport Atlet" },
+  { group: "KEUANGAN", href: "/finance", label: "Buku Kas & Keuangan" },
+  { group: "WEBSITE KLUB", href: "/cms", label: "CMS Landing Page" },
+  { group: "PENGATURAN", href: "/settings", label: "Role & User" },
+];
+
+export interface MePayload {
+  user: { id: number; full_name: string; email: string };
+  claims: { tenant_id?: number; tslug?: string; role?: string };
+}
+
+export function ClubShell({ children }: { children: React.ReactNode }) {
+  const router = useRouter();
+  const [me, setMe] = useState<MePayload | null>(null);
+
+  useEffect(() => {
+    apiFetch<MePayload>("/api/v1/auth/me").then((res) => {
+      if (!res.success || !res.data?.claims?.tenant_id) {
+        router.push("/login");
+        return;
+      }
+      setMe(res.data);
+    });
+  }, [router]);
+
+  async function handleLogout() {
+    await apiFetch("/api/v1/auth/logout", { method: "POST" });
+    router.push("/login");
+  }
+
+  return (
+    <AdminShell
+      brand="CLICKCORE CLUB"
+      subtitle="Portal Manajemen Klub"
+      tenantName={me?.claims?.tslug ? `${me.claims.tslug.toUpperCase()} Club` : undefined}
+      navItems={CLUB_NAV}
+      onLogout={handleLogout}
+    >
+      {children}
+    </AdminShell>
+  );
+}

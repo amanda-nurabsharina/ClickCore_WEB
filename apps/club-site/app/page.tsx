@@ -1,13 +1,255 @@
-import { AppPlaceholder } from "@clickcore/ui";
+import { headers } from "next/headers";
 
-export default function HomePage() {
+export const dynamic = "force-dynamic";
+
+interface PublicSitePayload {
+  tenant: {
+    id: number;
+    slug: string;
+    name: string;
+    logo_url?: string;
+    theme_json?: { primary?: string };
+    city?: string;
+  };
+  site: {
+    app_name?: string;
+    app_tagline?: string;
+    wa_number?: string;
+    footer_description?: string;
+    email?: string;
+    address?: string;
+  };
+  menus: Array<{ id: number; name: string; url: string }>;
+  banners: Array<{
+    id: number;
+    title: string;
+    badge_text?: string;
+    description?: string;
+    image_url?: string;
+    cta_primary_text?: string;
+    cta_primary_url?: string;
+  }>;
+  programs: Array<{
+    id: number;
+    category: string;
+    title: string;
+    age_badge?: string;
+    price?: string;
+    description?: string;
+  }>;
+  coaches: Array<{
+    id: number;
+    name: string;
+    role_title: string;
+    license_badge?: string;
+    experience?: string;
+  }>;
+  facilities: Array<{
+    id: number;
+    title: string;
+    tag_text?: string;
+    specs_text?: string;
+    description?: string;
+  }>;
+  achievements: Array<{
+    id: number;
+    title: string;
+    year: string;
+    medal_type: string;
+    event_name?: string;
+    winner_name?: string;
+  }>;
+  testimonials: Array<{
+    id: number;
+    name: string;
+    role_title: string;
+    content: string;
+    rating: number;
+  }>;
+}
+
+async function fetchClubSite(host: string): Promise<PublicSitePayload | null> {
+  const apiUrl = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8080";
+  try {
+    const res = await fetch(`${apiUrl}/api/v1/public/site/data`, {
+      headers: { "X-Tenant-Host": host },
+      cache: "no-store",
+    });
+    if (!res.ok) return null;
+    const json = await res.json();
+    return json?.success ? json.data : null;
+  } catch {
+    return null;
+  }
+}
+
+export default async function ClubSitePage() {
+  const hdrs = await headers();
+  const host = hdrs.get("x-tenant-host") || hdrs.get("host") || "";
+  const data = await fetchClubSite(host);
+
+  if (!data) {
+    return (
+      <main
+        style={{
+          minHeight: "100vh",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          fontFamily: "system-ui, sans-serif",
+          background: "#0f172a",
+          color: "#f8fafc",
+          padding: "2rem",
+          textAlign: "center",
+        }}
+      >
+        <div>
+          <div style={{ fontSize: 12, fontWeight: 700, color: "#38bdf8", marginBottom: 8 }}>
+            CLICKCORE CLUB SITE
+          </div>
+          <h1 style={{ margin: "0 0 8px", fontSize: 26 }}>Website Klub Belum Terdaftar</h1>
+          <p style={{ color: "#94a3b8", maxWidth: 460 }}>
+            Domain <code>{host || "(unknown)"}</code> belum terhubung ke klub aktif di platform ClickCore.
+          </p>
+        </div>
+      </main>
+    );
+  }
+
+  const primary = data.tenant.theme_json?.primary || "#0284c7";
+  const clubName = data.site.app_name || data.tenant.name;
+  const hero = data.banners?.[0];
+  const waLink = data.site.wa_number ? `https://wa.me/${data.site.wa_number.replace(/[^0-9]/g, "")}` : "#kontak";
+
   return (
-    <AppPlaceholder
-      name="ClickCore Club Site"
-      subtitle="Multi-tenant landing page klub renang. Tenant di-resolve otomatis dari Host subdomain atau custom domain."
-      domainHint="{slug}.clickcore.id"
-      port={3002}
-      apiHealthPath="/api/v1/public/site/health"
-    />
+    <div style={{ fontFamily: "system-ui, -apple-system, sans-serif", color: "#0f172a", background: "#ffffff" }}>
+      {/* HEADER */}
+      <header style={{ borderBottom: "1px solid #e2e8f0", padding: "1rem 2rem", position: "sticky", top: 0, background: "#ffffff", zIndex: 20 }}>
+        <div style={{ maxWidth: 1120, margin: "0 auto", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+          <div>
+            <strong style={{ fontSize: 18, color: primary }}>{clubName}</strong>
+            {data.site.app_tagline && <div style={{ fontSize: 12, color: "#64748b" }}>{data.site.app_tagline}</div>}
+          </div>
+          <nav style={{ display: "flex", gap: 20, alignItems: "center", fontSize: 14 }}>
+            {data.menus?.map((m) => (
+              <a key={m.id} href={m.url} style={{ color: "#334155", textDecoration: "none", fontWeight: 600 }}>
+                {m.name}
+              </a>
+            ))}
+            <a
+              href={waLink}
+              target="_blank"
+              rel="noreferrer"
+              style={{ padding: "8px 16px", borderRadius: 8, background: primary, color: "#fff", textDecoration: "none", fontWeight: 700 }}
+            >
+              Daftar Trial
+            </a>
+          </nav>
+        </div>
+      </header>
+
+      {/* HERO */}
+      <section style={{ background: "#0f172a", color: "#f8fafc", padding: "5rem 2rem" }}>
+        <div style={{ maxWidth: 1120, margin: "0 auto" }}>
+          <span style={{ display: "inline-block", fontSize: 12, fontWeight: 800, color: "#38bdf8", marginBottom: 10 }}>
+            {hero?.badge_text || "KLUB RENANG RESMI"}
+          </span>
+          <h1 style={{ fontSize: 42, fontWeight: 900, margin: "0 0 14px", maxWidth: 720, lineHeight: 1.15 }}>
+            {hero?.title || `Selamat Datang di ${clubName}`}
+          </h1>
+          <p style={{ fontSize: 17, color: "#cbd5e1", maxWidth: 620, lineHeight: 1.6, margin: "0 0 24px" }}>
+            {hero?.description || "Membentuk teknik renang yang tepat, disiplin latihan, dan prestasi kejuaraan sejak usia dini."}
+          </p>
+          <a
+            href={hero?.cta_primary_url || waLink}
+            style={{ display: "inline-block", padding: "12px 24px", borderRadius: 10, background: primary, color: "#fff", textDecoration: "none", fontWeight: 700 }}
+          >
+            {hero?.cta_primary_text || "Hubungi Kami via WhatsApp"}
+          </a>
+        </div>
+      </section>
+
+      {/* PROGRAMS */}
+      {data.programs?.length > 0 && (
+        <section id="program" style={{ padding: "4rem 2rem", maxWidth: 1120, margin: "0 auto" }}>
+          <h2 style={{ fontSize: 28, fontWeight: 800, marginBottom: 20 }}>Program Pelatihan</h2>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: 16 }}>
+            {data.programs.map((p) => (
+              <div key={p.id} style={{ border: "1px solid #e2e8f0", borderRadius: 12, padding: 20 }}>
+                <div style={{ fontSize: 11, fontWeight: 700, color: primary }}>{p.category} · {p.age_badge}</div>
+                <h3 style={{ margin: "6px 0 8px", fontSize: 18 }}>{p.title}</h3>
+                <p style={{ fontSize: 14, color: "#475569", lineHeight: 1.5 }}>{p.description}</p>
+                {p.price && <div style={{ fontWeight: 800, marginTop: 10, color: primary }}>{p.price}</div>}
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* COACHES */}
+      {data.coaches?.length > 0 && (
+        <section id="pelatih" style={{ background: "#f8fafc", padding: "4rem 2rem" }}>
+          <div style={{ maxWidth: 1120, margin: "0 auto" }}>
+            <h2 style={{ fontSize: 28, fontWeight: 800, marginBottom: 20 }}>Tim Pelatih</h2>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: 16 }}>
+              {data.coaches.map((c) => (
+                <div key={c.id} style={{ background: "#fff", border: "1px solid #e2e8f0", borderRadius: 12, padding: 18 }}>
+                  <h3 style={{ margin: "0 0 4px", fontSize: 17 }}>{c.name}</h3>
+                  <div style={{ fontSize: 13, fontWeight: 700, color: primary }}>{c.role_title}</div>
+                  {c.license_badge && <div style={{ fontSize: 12, color: "#64748b", marginTop: 6 }}>{c.license_badge}</div>}
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* ACHIEVEMENTS & TESTIMONIALS */}
+      {(data.achievements?.length > 0 || data.testimonials?.length > 0) && (
+        <section id="prestasi" style={{ padding: "4rem 2rem", maxWidth: 1120, margin: "0 auto" }}>
+          {data.achievements?.length > 0 && (
+            <>
+              <h2 style={{ fontSize: 28, fontWeight: 800, marginBottom: 16 }}>Rekam Jejak Prestasi</h2>
+              <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: 14, marginBottom: 40 }}>
+                {data.achievements.map((a) => (
+                  <div key={a.id} style={{ border: "1px solid #e2e8f0", borderRadius: 10, padding: 16 }}>
+                    <div style={{ fontSize: 12, fontWeight: 800, color: primary }}>{a.year} · {a.medal_type.toUpperCase()}</div>
+                    <div style={{ fontWeight: 700, marginTop: 4 }}>{a.title}</div>
+                    <div style={{ fontSize: 13, color: "#64748b" }}>{a.winner_name || a.event_name}</div>
+                  </div>
+                ))}
+              </div>
+            </>
+          )}
+          {data.testimonials?.length > 0 && (
+            <>
+              <h2 style={{ fontSize: 28, fontWeight: 800, marginBottom: 16 }}>Testimoni</h2>
+              <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: 14 }}>
+                {data.testimonials.map((t) => (
+                  <div key={t.id} style={{ background: "#f8fafc", border: "1px solid #e2e8f0", borderRadius: 10, padding: 16 }}>
+                    <p style={{ margin: "0 0 10px", fontSize: 14, color: "#334155" }}>&ldquo;{t.content}&rdquo;</p>
+                    <strong style={{ fontSize: 13 }}>{t.name}</strong>
+                    <div style={{ fontSize: 12, color: "#64748b" }}>{t.role_title}</div>
+                  </div>
+                ))}
+              </div>
+            </>
+          )}
+        </section>
+      )}
+
+      {/* FOOTER */}
+      <footer id="kontak" style={{ background: "#0f172a", color: "#94a3b8", padding: "3rem 2rem", fontSize: 13 }}>
+        <div style={{ maxWidth: 1120, margin: "0 auto", display: "flex", justifyContent: "space-between", flexWrap: "wrap", gap: 16 }}>
+          <div>
+            <strong style={{ color: "#fff", fontSize: 16 }}>{clubName}</strong>
+            <p style={{ maxWidth: 420 }}>{data.site.footer_description || "Klub Renang Resmi"}</p>
+            <div>{data.site.address}</div>
+            <div>{data.site.email}</div>
+          </div>
+          <div style={{ alignSelf: "flex-end" }}>Powered by ClickCore</div>
+        </div>
+      </footer>
+    </div>
   );
 }
