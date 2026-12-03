@@ -1,13 +1,445 @@
-import { AppPlaceholder } from "@clickcore/ui";
+"use client";
 
-export default function HomePage() {
+import { useCallback, useEffect, useState } from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { apiFetch } from "@clickcore/api-client";
+
+interface TenantDomain {
+  id: number;
+  host: string;
+  is_primary: boolean;
+}
+
+interface TenantEntitlement {
+  id: number;
+  product: "club" | "tournament";
+}
+
+interface Tenant {
+  id: number;
+  type: "club" | "organizer";
+  slug: string;
+  name: string;
+  province: string;
+  city: string;
+  status: "trial" | "active" | "suspended" | "archived";
+  domains?: TenantDomain[];
+  entitlements?: TenantEntitlement[];
+}
+
+export default function ConsoleDashboardPage() {
+  const router = useRouter();
+  const [tenants, setTenants] = useState<Tenant[]>([]);
+  const [stats, setStats] = useState<Record<string, number>>({});
+  const [loading, setLoading] = useState(true);
+  const [showCreate, setShowCreate] = useState(false);
+  const [error, setError] = useState("");
+
+  const [form, setForm] = useState({
+    type: "club" as "club" | "organizer",
+    name: "",
+    slug: "",
+    city: "",
+    province: "",
+    admin_email: "",
+    admin_password: "",
+  });
+
+  const loadData = useCallback(async () => {
+    setLoading(true);
+    try {
+      const [tRes, sRes] = await Promise.all([
+        apiFetch<Tenant[]>("/api/v1/console/tenants"),
+        apiFetch<Record<string, number>>("/api/v1/console/stats"),
+      ]);
+      if (!tRes.success) {
+        router.push("/login");
+        return;
+      }
+      setTenants(tRes.data || []);
+      setStats(sRes.data || {});
+    } catch {
+      setError("Gagal memuat data Console API.");
+    } finally {
+      setLoading(false);
+    }
+  }, [router]);
+
+  useEffect(() => {
+    loadData();
+  }, [loadData]);
+
+  async function handleCreateTenant(e: React.FormEvent) {
+    e.preventDefault();
+    setError("");
+    const res = await apiFetch<Tenant>("/api/v1/console/tenants", {
+      method: "POST",
+      body: JSON.stringify(form),
+    });
+    if (!res.success) {
+      setError(res.message || "Gagal membuat tenant");
+      return;
+    }
+    setShowCreate(false);
+    setForm({
+      type: "club",
+      name: "",
+      slug: "",
+      city: "",
+      province: "",
+      admin_email: "",
+      admin_password: "",
+    });
+    await loadData();
+  }
+
+  async function toggleStatus(t: Tenant) {
+    const nextStatus = t.status === "suspended" ? "active" : "suspended";
+    await apiFetch(`/api/v1/console/tenants/${t.id}`, {
+      method: "PATCH",
+      body: JSON.stringify({ status: nextStatus }),
+    });
+    await loadData();
+  }
+
+  async function handleLogout() {
+    await apiFetch("/api/v1/auth/logout", { method: "POST" });
+    router.push("/login");
+  }
+
   return (
-    <AppPlaceholder
-      name="ClickCore Console"
-      subtitle="Admin internal ClickCore: manajemen tenant, approval turnamen ke Hub, CMS Hub, moderasi data atlet, dan tagihan langganan."
-      domainHint="console.clickcore.id"
-      port={3004}
-      apiHealthPath="/api/v1/console/health"
-    />
+    <main
+      style={{
+        minHeight: "100vh",
+        background: "#0f172a",
+        color: "#f8fafc",
+        fontFamily: "system-ui, -apple-system, sans-serif",
+        padding: "2rem",
+      }}
+    >
+      <div style={{ maxWidth: 1120, margin: "0 auto" }}>
+        <header
+          style={{
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+            marginBottom: "2rem",
+          }}
+        >
+          <div>
+            <div style={{ fontSize: 12, fontWeight: 700, color: "#38bdf8" }}>
+              CLICKCORE CONSOLE · INTERNAL
+            </div>
+            <h1 style={{ margin: "4px 0 0", fontSize: 26, fontWeight: 800 }}>
+              Manajemen Tenant &amp; Platform
+            </h1>
+          </div>
+          <div style={{ display: "flex", gap: 10 }}>
+            <button
+              onClick={() => setShowCreate(true)}
+              style={{
+                padding: "10px 16px",
+                borderRadius: 8,
+                border: "none",
+                background: "#0284c7",
+                color: "#fff",
+                fontWeight: 700,
+                cursor: "pointer",
+              }}
+            >
+              + Tambah Tenant
+            </button>
+            <button
+              onClick={handleLogout}
+              style={{
+                padding: "10px 14px",
+                borderRadius: 8,
+                border: "1px solid #334155",
+                background: "transparent",
+                color: "#cbd5e1",
+                cursor: "pointer",
+              }}
+            >
+              Logout
+            </button>
+          </div>
+        </header>
+
+        <section
+          style={{
+            display: "grid",
+            gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))",
+            gap: 14,
+            marginBottom: "2rem",
+          }}
+        >
+          {[
+            { label: "Total Tenant", val: stats.total_tenants ?? 0 },
+            { label: "Klub Aktif", val: stats.active_clubs ?? 0 },
+            { label: "Organizer Aktif", val: stats.active_organizers ?? 0 },
+            { label: "Total User", val: stats.total_users ?? 0 },
+          ].map((c) => (
+            <div
+              key={c.label}
+              style={{
+                background: "#1e293b",
+                border: "1px solid #334155",
+                borderRadius: 12,
+                padding: "1rem 1.25rem",
+              }}
+            >
+              <div style={{ fontSize: 12, color: "#94a3b8" }}>{c.label}</div>
+              <div style={{ fontSize: 28, fontWeight: 800, marginTop: 4 }}>{c.val}</div>
+            </div>
+          ))}
+        </section>
+
+        {error && (
+          <div
+            style={{
+              background: "#450a0a",
+              border: "1px solid #dc2626",
+              color: "#fecaca",
+              padding: "10px 14px",
+              borderRadius: 8,
+              marginBottom: 16,
+            }}
+          >
+            {error}{" "}
+            <Link href="/login" style={{ color: "#38bdf8" }}>
+              Ke halaman login
+            </Link>
+          </div>
+        )}
+
+        <section
+          style={{
+            background: "#1e293b",
+            border: "1px solid #334155",
+            borderRadius: 12,
+            overflow: "hidden",
+          }}
+        >
+          <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 14 }}>
+            <thead>
+              <tr style={{ background: "#0f172a", textAlign: "left", color: "#94a3b8" }}>
+                <th style={{ padding: "12px 16px" }}>Nama Organisasi</th>
+                <th style={{ padding: "12px 16px" }}>Tipe</th>
+                <th style={{ padding: "12px 16px" }}>Domain</th>
+                <th style={{ padding: "12px 16px" }}>Produk</th>
+                <th style={{ padding: "12px 16px" }}>Status</th>
+                <th style={{ padding: "12px 16px" }}>Aksi</th>
+              </tr>
+            </thead>
+            <tbody>
+              {loading ? (
+                <tr>
+                  <td colSpan={6} style={{ padding: 24, textAlign: "center", color: "#94a3b8" }}>
+                    Memuat data tenant...
+                  </td>
+                </tr>
+              ) : tenants.length === 0 ? (
+                <tr>
+                  <td colSpan={6} style={{ padding: 24, textAlign: "center", color: "#94a3b8" }}>
+                    Belum ada tenant. Klik &ldquo;+ Tambah Tenant&rdquo; untuk memulai.
+                  </td>
+                </tr>
+              ) : (
+                tenants.map((t) => (
+                  <tr key={t.id} style={{ borderTop: "1px solid #334155" }}>
+                    <td style={{ padding: "12px 16px", fontWeight: 700 }}>
+                      {t.name}
+                      <div style={{ fontSize: 12, color: "#94a3b8", fontWeight: 400 }}>
+                        /{t.slug} · {t.city || "-"}
+                      </div>
+                    </td>
+                    <td style={{ padding: "12px 16px", textTransform: "uppercase", fontSize: 12 }}>
+                      {t.type}
+                    </td>
+                    <td style={{ padding: "12px 16px", color: "#38bdf8", fontSize: 13 }}>
+                      {t.domains?.map((d) => d.host).join(", ") || "-"}
+                    </td>
+                    <td style={{ padding: "12px 16px", fontSize: 12 }}>
+                      {t.entitlements?.map((e) => e.product).join(", ") || "-"}
+                    </td>
+                    <td style={{ padding: "12px 16px" }}>
+                      <span
+                        style={{
+                          padding: "3px 10px",
+                          borderRadius: 999,
+                          fontSize: 12,
+                          fontWeight: 700,
+                          background: t.status === "suspended" ? "#450a0a" : "#064e3b",
+                          color: t.status === "suspended" ? "#fca5a5" : "#6ee7b7",
+                        }}
+                      >
+                        {t.status}
+                      </span>
+                    </td>
+                    <td style={{ padding: "12px 16px" }}>
+                      <button
+                        onClick={() => toggleStatus(t)}
+                        style={{
+                          padding: "6px 10px",
+                          borderRadius: 6,
+                          border: "1px solid #475569",
+                          background: "transparent",
+                          color: "#e2e8f0",
+                          fontSize: 12,
+                          cursor: "pointer",
+                        }}
+                      >
+                        {t.status === "suspended" ? "Aktifkan" : "Suspend"}
+                      </button>
+                    </td>
+                  </tr>
+                ))
+              )}
+            </tbody>
+          </table>
+        </section>
+
+        {showCreate && (
+          <div
+            style={{
+              position: "fixed",
+              inset: 0,
+              background: "rgba(0,0,0,0.65)",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              padding: "1rem",
+            }}
+          >
+            <form
+              onSubmit={handleCreateTenant}
+              style={{
+                width: "100%",
+                maxWidth: 460,
+                background: "#1e293b",
+                border: "1px solid #334155",
+                borderRadius: 14,
+                padding: "1.5rem",
+              }}
+            >
+              <h2 style={{ margin: "0 0 16px", fontSize: 18 }}>Buat Tenant Baru</h2>
+              <div style={{ display: "grid", gap: 10 }}>
+                <select
+                  value={form.type}
+                  onChange={(e) =>
+                    setForm({ ...form, type: e.target.value as "club" | "organizer" })
+                  }
+                  style={{
+                    padding: 10,
+                    borderRadius: 8,
+                    background: "#0f172a",
+                    color: "#fff",
+                    border: "1px solid #475569",
+                  }}
+                >
+                  <option value="club">Club (ClickCore Club)</option>
+                  <option value="organizer">Organizer (ClickCore Turnamen)</option>
+                </select>
+                <input
+                  required
+                  placeholder="Nama Organisasi (mis. MASC Swim Club)"
+                  value={form.name}
+                  onChange={(e) => setForm({ ...form, name: e.target.value })}
+                  style={{
+                    padding: 10,
+                    borderRadius: 8,
+                    background: "#0f172a",
+                    color: "#fff",
+                    border: "1px solid #475569",
+                  }}
+                />
+                <input
+                  required
+                  placeholder="Slug subdomain (mis. masc)"
+                  value={form.slug}
+                  onChange={(e) => setForm({ ...form, slug: e.target.value.toLowerCase() })}
+                  style={{
+                    padding: 10,
+                    borderRadius: 8,
+                    background: "#0f172a",
+                    color: "#fff",
+                    border: "1px solid #475569",
+                  }}
+                />
+                <input
+                  placeholder="Kota (mis. Tangerang)"
+                  value={form.city}
+                  onChange={(e) => setForm({ ...form, city: e.target.value })}
+                  style={{
+                    padding: 10,
+                    borderRadius: 8,
+                    background: "#0f172a",
+                    color: "#fff",
+                    border: "1px solid #475569",
+                  }}
+                />
+                <input
+                  type="email"
+                  placeholder="Email Admin Tenant (opsional)"
+                  value={form.admin_email}
+                  onChange={(e) => setForm({ ...form, admin_email: e.target.value })}
+                  style={{
+                    padding: 10,
+                    borderRadius: 8,
+                    background: "#0f172a",
+                    color: "#fff",
+                    border: "1px solid #475569",
+                  }}
+                />
+                <input
+                  type="password"
+                  placeholder="Password Admin Tenant (opsional)"
+                  value={form.admin_password}
+                  onChange={(e) => setForm({ ...form, admin_password: e.target.value })}
+                  style={{
+                    padding: 10,
+                    borderRadius: 8,
+                    background: "#0f172a",
+                    color: "#fff",
+                    border: "1px solid #475569",
+                  }}
+                />
+              </div>
+              <div style={{ display: "flex", justifyContent: "flex-end", gap: 10, marginTop: 16 }}>
+                <button
+                  type="button"
+                  onClick={() => setShowCreate(false)}
+                  style={{
+                    padding: "8px 14px",
+                    borderRadius: 8,
+                    border: "1px solid #475569",
+                    background: "transparent",
+                    color: "#cbd5e1",
+                    cursor: "pointer",
+                  }}
+                >
+                  Batal
+                </button>
+                <button
+                  type="submit"
+                  style={{
+                    padding: "8px 16px",
+                    borderRadius: 8,
+                    border: "none",
+                    background: "#0284c7",
+                    color: "#fff",
+                    fontWeight: 700,
+                    cursor: "pointer",
+                  }}
+                >
+                  Simpan
+                </button>
+              </div>
+            </form>
+          </div>
+        )}
+      </div>
+    </main>
   );
 }
