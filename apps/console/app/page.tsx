@@ -136,6 +136,20 @@ export default function ConsoleDashboardPage() {
             </h1>
           </div>
           <div style={{ display: "flex", gap: 10 }}>
+            <Link
+              href="/approvals"
+              style={{
+                padding: "10px 14px",
+                borderRadius: 8,
+                border: "1px solid #38bdf8",
+                color: "#38bdf8",
+                textDecoration: "none",
+                fontWeight: 700,
+                fontSize: 14,
+              }}
+            >
+              Approval Turnamen
+            </Link>
             <button
               onClick={() => setShowCreate(true)}
               style={{

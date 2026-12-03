@@ -12,6 +12,7 @@ const CLUB_NAV: NavItem[] = [
   { group: "KLUB & TIME TRIAL", href: "/coaches", label: "Pelatih & Payroll" },
   { group: "KLUB & TIME TRIAL", href: "/time-trials", label: "Time Trial" },
   { group: "KLUB & TIME TRIAL", href: "/reports", label: "Raport Atlet" },
+  { group: "KLUB & TIME TRIAL", href: "/tournaments", label: "Team Entry Turnamen" },
   { group: "KEUANGAN", href: "/finance", label: "Buku Kas & Keuangan" },
   { group: "WEBSITE KLUB", href: "/cms", label: "CMS Landing Page" },
   { group: "PENGATURAN", href: "/settings", label: "Role & User" },
