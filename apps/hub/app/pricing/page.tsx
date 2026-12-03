@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { HubLayout } from "@/components/HubLayout";
 
 export default function PricingPage() {
@@ -21,6 +22,9 @@ export default function PricingPage() {
               <ul style={{ paddingLeft: 18, color: "#475569", fontSize: 14, lineHeight: 1.8 }}>
                 {p.features.map((f) => <li key={f}>{f}</li>)}
               </ul>
+              <Link href="/signup" style={{ display: "inline-block", marginTop: 12, padding: "8px 14px", borderRadius: 8, background: "#0284c7", color: "#fff", textDecoration: "none", fontSize: 13, fontWeight: 700 }}>
+                Mulai Trial 14 Hari
+              </Link>
             </div>
           ))}
         </div>

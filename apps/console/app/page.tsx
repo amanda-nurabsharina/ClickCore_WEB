@@ -137,6 +137,20 @@ export default function ConsoleDashboardPage() {
           </div>
           <div style={{ display: "flex", gap: 10 }}>
             <Link
+              href="/billing"
+              style={{
+                padding: "10px 14px",
+                borderRadius: 8,
+                border: "1px solid #475569",
+                color: "#e2e8f0",
+                textDecoration: "none",
+                fontWeight: 700,
+                fontSize: 14,
+              }}
+            >
+              Billing
+            </Link>
+            <Link
               href="/hub-cms"
               style={{
                 padding: "10px 14px",

@@ -16,6 +16,7 @@ const CLUB_NAV: NavItem[] = [
   { group: "KEUANGAN", href: "/finance", label: "Buku Kas & Keuangan" },
   { group: "WEBSITE KLUB", href: "/cms", label: "CMS Landing Page" },
   { group: "PENGATURAN", href: "/settings", label: "Role & User" },
+  { group: "PENGATURAN", href: "/billing", label: "Langganan & Tagihan" },
 ];
 
 export interface MePayload {
