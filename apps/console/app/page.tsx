@@ -112,8 +112,8 @@ export default function ConsoleDashboardPage() {
     <main
       style={{
         minHeight: "100vh",
-        background: "#0f172a",
-        color: "#f8fafc",
+        background: "#f8fafc",
+        color: "#0f172a",
         fontFamily: "system-ui, -apple-system, sans-serif",
         padding: "2rem",
       }}
@@ -124,25 +124,28 @@ export default function ConsoleDashboardPage() {
             display: "flex",
             justifyContent: "space-between",
             alignItems: "center",
+            flexWrap: "wrap",
+            gap: 12,
             marginBottom: "2rem",
           }}
         >
           <div>
-            <div style={{ fontSize: 12, fontWeight: 700, color: "#38bdf8" }}>
+            <div style={{ fontSize: 12, fontWeight: 700, color: "#0284c7" }}>
               CLICKCORE CONSOLE · INTERNAL
             </div>
             <h1 style={{ margin: "4px 0 0", fontSize: 26, fontWeight: 800 }}>
               Manajemen Tenant &amp; Platform
             </h1>
           </div>
-          <div style={{ display: "flex", gap: 10 }}>
+          <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
             <Link
               href="/domains"
               style={{
                 padding: "10px 14px",
                 borderRadius: 8,
-                border: "1px solid #475569",
-                color: "#e2e8f0",
+                border: "1px solid #cbd5e1",
+                background: "#ffffff",
+                color: "#334155",
                 textDecoration: "none",
                 fontWeight: 700,
                 fontSize: 14,
@@ -155,8 +158,9 @@ export default function ConsoleDashboardPage() {
               style={{
                 padding: "10px 14px",
                 borderRadius: 8,
-                border: "1px solid #475569",
-                color: "#e2e8f0",
+                border: "1px solid #cbd5e1",
+                background: "#ffffff",
+                color: "#334155",
                 textDecoration: "none",
                 fontWeight: 700,
                 fontSize: 14,
@@ -169,8 +173,9 @@ export default function ConsoleDashboardPage() {
               style={{
                 padding: "10px 14px",
                 borderRadius: 8,
-                border: "1px solid #475569",
-                color: "#e2e8f0",
+                border: "1px solid #cbd5e1",
+                background: "#ffffff",
+                color: "#334155",
                 textDecoration: "none",
                 fontWeight: 700,
                 fontSize: 14,
@@ -183,8 +188,9 @@ export default function ConsoleDashboardPage() {
               style={{
                 padding: "10px 14px",
                 borderRadius: 8,
-                border: "1px solid #38bdf8",
-                color: "#38bdf8",
+                border: "1px solid #0284c7",
+                background: "#f0f9ff",
+                color: "#0284c7",
                 textDecoration: "none",
                 fontWeight: 700,
                 fontSize: 14,
@@ -199,7 +205,7 @@ export default function ConsoleDashboardPage() {
                 borderRadius: 8,
                 border: "none",
                 background: "#0284c7",
-                color: "#fff",
+                color: "#ffffff",
                 fontWeight: 700,
                 cursor: "pointer",
               }}
@@ -211,9 +217,10 @@ export default function ConsoleDashboardPage() {
               style={{
                 padding: "10px 14px",
                 borderRadius: 8,
-                border: "1px solid #334155",
-                background: "transparent",
-                color: "#cbd5e1",
+                border: "1px solid #fecaca",
+                background: "#fef2f2",
+                color: "#dc2626",
+                fontWeight: 600,
                 cursor: "pointer",
               }}
             >
@@ -239,13 +246,13 @@ export default function ConsoleDashboardPage() {
             <div
               key={c.label}
               style={{
-                background: "#1e293b",
-                border: "1px solid #334155",
+                background: "#ffffff",
+                border: "1px solid #e2e8f0",
                 borderRadius: 12,
                 padding: "1rem 1.25rem",
               }}
             >
-              <div style={{ fontSize: 12, color: "#94a3b8" }}>{c.label}</div>
+              <div style={{ fontSize: 12, color: "#64748b", fontWeight: 600 }}>{c.label}</div>
               <div style={{ fontSize: 28, fontWeight: 800, marginTop: 4 }}>{c.val}</div>
             </div>
           ))}
@@ -254,16 +261,16 @@ export default function ConsoleDashboardPage() {
         {error && (
           <div
             style={{
-              background: "#450a0a",
-              border: "1px solid #dc2626",
-              color: "#fecaca",
+              background: "#fef2f2",
+              border: "1px solid #fecaca",
+              color: "#dc2626",
               padding: "10px 14px",
               borderRadius: 8,
               marginBottom: 16,
             }}
           >
             {error}{" "}
-            <Link href="/login" style={{ color: "#38bdf8" }}>
+            <Link href="/login" style={{ color: "#0284c7" }}>
               Ke halaman login
             </Link>
           </div>
@@ -271,15 +278,15 @@ export default function ConsoleDashboardPage() {
 
         <section
           style={{
-            background: "#1e293b",
-            border: "1px solid #334155",
+            background: "#ffffff",
+            border: "1px solid #e2e8f0",
             borderRadius: 12,
             overflow: "hidden",
           }}
         >
           <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 14 }}>
             <thead>
-              <tr style={{ background: "#0f172a", textAlign: "left", color: "#94a3b8" }}>
+              <tr style={{ background: "#f1f5f9", textAlign: "left", color: "#475569" }}>
                 <th style={{ padding: "12px 16px" }}>Nama Organisasi</th>
                 <th style={{ padding: "12px 16px" }}>Tipe</th>
                 <th style={{ padding: "12px 16px" }}>Domain</th>
@@ -291,29 +298,29 @@ export default function ConsoleDashboardPage() {
             <tbody>
               {loading ? (
                 <tr>
-                  <td colSpan={6} style={{ padding: 24, textAlign: "center", color: "#94a3b8" }}>
+                  <td colSpan={6} style={{ padding: 24, textAlign: "center", color: "#64748b" }}>
                     Memuat data tenant...
                   </td>
                 </tr>
               ) : tenants.length === 0 ? (
                 <tr>
-                  <td colSpan={6} style={{ padding: 24, textAlign: "center", color: "#94a3b8" }}>
+                  <td colSpan={6} style={{ padding: 24, textAlign: "center", color: "#64748b" }}>
                     Belum ada tenant. Klik &ldquo;+ Tambah Tenant&rdquo; untuk memulai.
                   </td>
                 </tr>
               ) : (
                 tenants.map((t) => (
-                  <tr key={t.id} style={{ borderTop: "1px solid #334155" }}>
+                  <tr key={t.id} style={{ borderTop: "1px solid #e2e8f0" }}>
                     <td style={{ padding: "12px 16px", fontWeight: 700 }}>
                       {t.name}
-                      <div style={{ fontSize: 12, color: "#94a3b8", fontWeight: 400 }}>
+                      <div style={{ fontSize: 12, color: "#64748b", fontWeight: 400 }}>
                         /{t.slug} · {t.city || "-"}
                       </div>
                     </td>
                     <td style={{ padding: "12px 16px", textTransform: "uppercase", fontSize: 12 }}>
                       {t.type}
                     </td>
-                    <td style={{ padding: "12px 16px", color: "#38bdf8", fontSize: 13 }}>
+                    <td style={{ padding: "12px 16px", color: "#0284c7", fontSize: 13 }}>
                       {t.domains?.map((d) => d.host).join(", ") || "-"}
                     </td>
                     <td style={{ padding: "12px 16px", fontSize: 12 }}>
@@ -326,8 +333,8 @@ export default function ConsoleDashboardPage() {
                           borderRadius: 999,
                           fontSize: 12,
                           fontWeight: 700,
-                          background: t.status === "suspended" ? "#450a0a" : "#064e3b",
-                          color: t.status === "suspended" ? "#fca5a5" : "#6ee7b7",
+                          background: t.status === "suspended" ? "#fee2e2" : "#dcfce7",
+                          color: t.status === "suspended" ? "#991b1b" : "#166534",
                         }}
                       >
                         {t.status}
@@ -339,9 +346,9 @@ export default function ConsoleDashboardPage() {
                         style={{
                           padding: "6px 10px",
                           borderRadius: 6,
-                          border: "1px solid #475569",
-                          background: "transparent",
-                          color: "#e2e8f0",
+                          border: "1px solid #cbd5e1",
+                          background: "#ffffff",
+                          color: "#334155",
                           fontSize: 12,
                           cursor: "pointer",
                         }}
@@ -361,7 +368,7 @@ export default function ConsoleDashboardPage() {
             style={{
               position: "fixed",
               inset: 0,
-              background: "rgba(0,0,0,0.65)",
+              background: "rgba(15,23,42,0.45)",
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
@@ -373,8 +380,8 @@ export default function ConsoleDashboardPage() {
               style={{
                 width: "100%",
                 maxWidth: 460,
-                background: "#1e293b",
-                border: "1px solid #334155",
+                background: "#ffffff",
+                border: "1px solid #e2e8f0",
                 borderRadius: 14,
                 padding: "1.5rem",
               }}
@@ -389,9 +396,9 @@ export default function ConsoleDashboardPage() {
                   style={{
                     padding: 10,
                     borderRadius: 8,
-                    background: "#0f172a",
-                    color: "#fff",
-                    border: "1px solid #475569",
+                    background: "#ffffff",
+                    color: "#0f172a",
+                    border: "1px solid #cbd5e1",
                   }}
                 >
                   <option value="club">Club (ClickCore Club)</option>
@@ -405,9 +412,9 @@ export default function ConsoleDashboardPage() {
                   style={{
                     padding: 10,
                     borderRadius: 8,
-                    background: "#0f172a",
-                    color: "#fff",
-                    border: "1px solid #475569",
+                    background: "#ffffff",
+                    color: "#0f172a",
+                    border: "1px solid #cbd5e1",
                   }}
                 />
                 <input
@@ -418,9 +425,9 @@ export default function ConsoleDashboardPage() {
                   style={{
                     padding: 10,
                     borderRadius: 8,
-                    background: "#0f172a",
-                    color: "#fff",
-                    border: "1px solid #475569",
+                    background: "#ffffff",
+                    color: "#0f172a",
+                    border: "1px solid #cbd5e1",
                   }}
                 />
                 <input
@@ -430,9 +437,9 @@ export default function ConsoleDashboardPage() {
                   style={{
                     padding: 10,
                     borderRadius: 8,
-                    background: "#0f172a",
-                    color: "#fff",
-                    border: "1px solid #475569",
+                    background: "#ffffff",
+                    color: "#0f172a",
+                    border: "1px solid #cbd5e1",
                   }}
                 />
                 <input
@@ -443,9 +450,9 @@ export default function ConsoleDashboardPage() {
                   style={{
                     padding: 10,
                     borderRadius: 8,
-                    background: "#0f172a",
-                    color: "#fff",
-                    border: "1px solid #475569",
+                    background: "#ffffff",
+                    color: "#0f172a",
+                    border: "1px solid #cbd5e1",
                   }}
                 />
                 <input
@@ -456,9 +463,9 @@ export default function ConsoleDashboardPage() {
                   style={{
                     padding: 10,
                     borderRadius: 8,
-                    background: "#0f172a",
-                    color: "#fff",
-                    border: "1px solid #475569",
+                    background: "#ffffff",
+                    color: "#0f172a",
+                    border: "1px solid #cbd5e1",
                   }}
                 />
               </div>
@@ -469,9 +476,9 @@ export default function ConsoleDashboardPage() {
                   style={{
                     padding: "8px 14px",
                     borderRadius: 8,
-                    border: "1px solid #475569",
-                    background: "transparent",
-                    color: "#cbd5e1",
+                    border: "1px solid #cbd5e1",
+                    background: "#ffffff",
+                    color: "#475569",
                     cursor: "pointer",
                   }}
                 >
@@ -484,7 +491,7 @@ export default function ConsoleDashboardPage() {
                     borderRadius: 8,
                     border: "none",
                     background: "#0284c7",
-                    color: "#fff",
+                    color: "#ffffff",
                     fontWeight: 700,
                     cursor: "pointer",
                   }}

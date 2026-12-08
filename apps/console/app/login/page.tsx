@@ -46,8 +46,8 @@ export default function ConsoleLoginPage() {
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
-        background: "#0f172a",
-        color: "#f8fafc",
+        background: "#f8fafc",
+        color: "#0f172a",
         fontFamily: "system-ui, -apple-system, sans-serif",
         padding: "1.5rem",
       }}
@@ -57,13 +57,14 @@ export default function ConsoleLoginPage() {
         style={{
           width: "100%",
           maxWidth: 400,
-          background: "#1e293b",
-          border: "1px solid #334155",
+          background: "#ffffff",
+          border: "1px solid #e2e8f0",
           borderRadius: 16,
           padding: "2rem",
+          boxShadow: "0 4px 20px rgba(15,23,42,0.06)",
         }}
       >
-        <div style={{ fontSize: 12, fontWeight: 700, color: "#38bdf8", marginBottom: 6 }}>
+        <div style={{ fontSize: 12, fontWeight: 700, color: "#0284c7", marginBottom: 6 }}>
           CLICKCORE CONSOLE
         </div>
         <h1 style={{ margin: "0 0 20px", fontSize: 22, fontWeight: 800 }}>
@@ -73,9 +74,9 @@ export default function ConsoleLoginPage() {
         {error && (
           <div
             style={{
-              background: "#450a0a",
-              border: "1px solid #dc2626",
-              color: "#fecaca",
+              background: "#fef2f2",
+              border: "1px solid #fecaca",
+              color: "#dc2626",
               padding: "10px 12px",
               borderRadius: 8,
               fontSize: 13,
@@ -86,7 +87,7 @@ export default function ConsoleLoginPage() {
           </div>
         )}
 
-        <label style={{ display: "block", fontSize: 13, marginBottom: 6, color: "#cbd5e1" }}>
+        <label style={{ display: "block", fontSize: 13, marginBottom: 6, color: "#475569", fontWeight: 600 }}>
           Email / Username
         </label>
         <input
@@ -100,14 +101,14 @@ export default function ConsoleLoginPage() {
             boxSizing: "border-box",
             padding: "10px 12px",
             borderRadius: 8,
-            border: "1px solid #475569",
-            background: "#0f172a",
-            color: "#f8fafc",
+            border: "1px solid #cbd5e1",
+            background: "#ffffff",
+            color: "#0f172a",
             marginBottom: 14,
           }}
         />
 
-        <label style={{ display: "block", fontSize: 13, marginBottom: 6, color: "#cbd5e1" }}>
+        <label style={{ display: "block", fontSize: 13, marginBottom: 6, color: "#475569", fontWeight: 600 }}>
           Password
         </label>
         <input
@@ -120,9 +121,9 @@ export default function ConsoleLoginPage() {
             boxSizing: "border-box",
             padding: "10px 12px",
             borderRadius: 8,
-            border: "1px solid #475569",
-            background: "#0f172a",
-            color: "#f8fafc",
+            border: "1px solid #cbd5e1",
+            background: "#ffffff",
+            color: "#0f172a",
             marginBottom: 20,
           }}
         />

@@ -41,8 +41,9 @@ export function AdminShell({
       <aside
         style={{
           width: 256,
-          background: "#0f172a",
-          color: "#f8fafc",
+          background: "#ffffff",
+          color: "#0f172a",
+          borderRight: "1px solid #e2e8f0",
           padding: "1.25rem",
           display: "flex",
           flexDirection: "column",
@@ -51,11 +52,11 @@ export function AdminShell({
         }}
       >
         <div>
-          <div style={{ paddingBottom: 16, borderBottom: "1px solid #1e293b", marginBottom: 16 }}>
-            <div style={{ fontSize: 11, fontWeight: 800, color: "#38bdf8", letterSpacing: "0.08em" }}>
+          <div style={{ paddingBottom: 16, borderBottom: "1px solid #e2e8f0", marginBottom: 16 }}>
+            <div style={{ fontSize: 11, fontWeight: 800, color: "#0284c7", letterSpacing: "0.08em" }}>
               {brand}
             </div>
-            <div style={{ fontSize: 16, fontWeight: 800, marginTop: 4 }}>
+            <div style={{ fontSize: 16, fontWeight: 800, marginTop: 4, color: "#0f172a" }}>
               {tenantName || subtitle}
             </div>
           </div>
@@ -67,7 +68,7 @@ export function AdminShell({
                   style={{
                     fontSize: 10,
                     fontWeight: 800,
-                    color: "#64748b",
+                    color: "#94a3b8",
                     letterSpacing: "0.08em",
                     marginBottom: 6,
                     paddingLeft: 8,
@@ -92,7 +93,7 @@ export function AdminShell({
                             fontWeight: active ? 700 : 500,
                             textDecoration: "none",
                             background: active ? "#0284c7" : "transparent",
-                            color: active ? "#ffffff" : "#cbd5e1",
+                            color: active ? "#ffffff" : "#334155",
                           }}
                         >
                           {item.label}
@@ -111,9 +112,9 @@ export function AdminShell({
             width: "100%",
             padding: "9px 12px",
             borderRadius: 8,
-            border: "1px solid #334155",
-            background: "transparent",
-            color: "#fca5a5",
+            border: "1px solid #fecaca",
+            background: "#fef2f2",
+            color: "#dc2626",
             fontSize: 13,
             fontWeight: 600,
             cursor: "pointer",
@@ -149,8 +150,8 @@ export function AppPlaceholder({
         alignItems: "center",
         justifyContent: "center",
         fontFamily: "system-ui, -apple-system, sans-serif",
-        background: "#0f172a",
-        color: "#f8fafc",
+        background: "#f8fafc",
+        color: "#0f172a",
         padding: "2rem",
       }}
     >
@@ -158,10 +159,11 @@ export function AppPlaceholder({
         style={{
           maxWidth: 560,
           width: "100%",
-          background: "#1e293b",
-          border: "1px solid #334155",
+          background: "#ffffff",
+          border: "1px solid #e2e8f0",
           borderRadius: 16,
           padding: "2rem",
+          boxShadow: "0 4px 20px rgba(15,23,42,0.05)",
         }}
       >
         <div
@@ -171,21 +173,21 @@ export function AppPlaceholder({
             fontWeight: 700,
             letterSpacing: "0.08em",
             textTransform: "uppercase",
-            color: "#38bdf8",
+            color: "#0284c7",
             marginBottom: 8,
           }}
         >
           ClickCore Platform
         </div>
         <h1 style={{ margin: "0 0 8px", fontSize: 28, fontWeight: 800 }}>{name}</h1>
-        <p style={{ margin: "0 0 20px", color: "#cbd5e1", lineHeight: 1.6 }}>{subtitle}</p>
+        <p style={{ margin: "0 0 20px", color: "#475569", lineHeight: 1.6 }}>{subtitle}</p>
         <div
           style={{
-            background: "#0f172a",
+            background: "#f1f5f9",
             borderRadius: 10,
             padding: "12px 16px",
             fontSize: 13,
-            color: "#94a3b8",
+            color: "#475569",
             lineHeight: 1.8,
           }}
         >

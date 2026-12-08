@@ -46,19 +46,19 @@ export default function ConsoleBillingPage() {
   }
 
   return (
-    <main style={{ minHeight: "100vh", background: "#0f172a", color: "#f8fafc", fontFamily: "system-ui, sans-serif", padding: "2rem" }}>
+    <main style={{ minHeight: "100vh", background: "#f8fafc", color: "#0f172a", fontFamily: "system-ui, sans-serif", padding: "2rem" }}>
       <div style={{ maxWidth: 1060, margin: "0 auto" }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 20 }}>
           <h1 style={{ margin: 0, fontSize: 24, fontWeight: 800 }}>Konfirmasi Pembayaran SaaS (Manual)</h1>
-          <Link href="/" style={{ color: "#38bdf8", textDecoration: "none", fontWeight: 700 }}>← Kembali ke Console</Link>
+          <Link href="/" style={{ color: "#0284c7", textDecoration: "none", fontWeight: 700 }}>← Kembali ke Console</Link>
         </div>
 
-        {msg && <div style={{ marginBottom: 14, padding: 10, background: "#064e3b", color: "#6ee7b7", borderRadius: 8 }}>{msg}</div>}
+        {msg && <div style={{ marginBottom: 14, padding: 10, background: "#dcfce7", color: "#166534", borderRadius: 8 }}>{msg}</div>}
 
-        <div style={{ background: "#1e293b", border: "1px solid #334155", borderRadius: 12, overflow: "hidden" }}>
+        <div style={{ background: "#ffffff", border: "1px solid #e2e8f0", borderRadius: 12, overflow: "hidden" }}>
           <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 14 }}>
             <thead>
-              <tr style={{ background: "#0f172a", textAlign: "left", color: "#94a3b8" }}>
+              <tr style={{ background: "#f1f5f9", textAlign: "left", color: "#475569" }}>
                 <th style={{ padding: 12 }}>Invoice</th>
                 <th style={{ padding: 12 }}>Tenant</th>
                 <th style={{ padding: 12 }}>Paket</th>
@@ -70,7 +70,7 @@ export default function ConsoleBillingPage() {
             </thead>
             <tbody>
               {invoices.map((inv) => (
-                <tr key={inv.id} style={{ borderTop: "1px solid #334155" }}>
+                <tr key={inv.id} style={{ borderTop: "1px solid #e2e8f0" }}>
                   <td style={{ padding: 12, fontWeight: 700 }}>{inv.invoice_number}</td>
                   <td style={{ padding: 12 }}>{inv.tenant?.name || "-"}</td>
                   <td style={{ padding: 12 }}>{inv.plan?.name || "-"}</td>

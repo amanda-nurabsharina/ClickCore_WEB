@@ -90,22 +90,22 @@ export default function ConsoleDomainsPage() {
   }
 
   return (
-    <main style={{ minHeight: "100vh", background: "#0f172a", color: "#f8fafc", fontFamily: "system-ui, sans-serif", padding: "2rem" }}>
+    <main style={{ minHeight: "100vh", background: "#f8fafc", color: "#0f172a", fontFamily: "system-ui, sans-serif", padding: "2rem" }}>
       <div style={{ maxWidth: 1060, margin: "0 auto" }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 20 }}>
           <div>
-            <div style={{ fontSize: 12, fontWeight: 700, color: "#38bdf8" }}>CLICKCORE CONSOLE · DOMAIN &amp; BRANDING</div>
+            <div style={{ fontSize: 12, fontWeight: 700, color: "#0284c7" }}>CLICKCORE CONSOLE · DOMAIN &amp; BRANDING</div>
             <h1 style={{ margin: "4px 0 0", fontSize: 24, fontWeight: 800 }}>Setup Subdomain Klub (*.{baseDomain})</h1>
           </div>
-          <Link href="/" style={{ color: "#38bdf8", textDecoration: "none", fontWeight: 700 }}>← Kembali ke Console</Link>
+          <Link href="/" style={{ color: "#0284c7", textDecoration: "none", fontWeight: 700 }}>← Kembali ke Console</Link>
         </div>
 
-        {msg && <div style={{ marginBottom: 14, padding: 10, background: "#064e3b", color: "#6ee7b7", borderRadius: 8 }}>{msg}</div>}
-        {err && <div style={{ marginBottom: 14, padding: 10, background: "#450a0a", color: "#fecaca", borderRadius: 8 }}>{err}</div>}
+        {msg && <div style={{ marginBottom: 14, padding: 10, background: "#dcfce7", color: "#166534", borderRadius: 8 }}>{msg}</div>}
+        {err && <div style={{ marginBottom: 14, padding: 10, background: "#fef2f2", color: "#dc2626", borderRadius: 8 }}>{err}</div>}
 
-        <form onSubmit={saveBaseDomain} style={{ background: "#1e293b", border: "1px solid #334155", borderRadius: 12, padding: 20, marginBottom: 22 }}>
+        <form onSubmit={saveBaseDomain} style={{ background: "#ffffff", border: "1px solid #e2e8f0", borderRadius: 12, padding: 20, marginBottom: 22 }}>
           <h2 style={{ margin: "0 0 8px", fontSize: 17 }}>Domain Utama Wildcard</h2>
-          <p style={{ margin: "0 0 14px", fontSize: 13, color: "#94a3b8" }}>
+          <p style={{ margin: "0 0 14px", fontSize: 13, color: "#64748b" }}>
             Semua klub yang subscribe otomatis memakai subdomain <code>{"{slug}."}{baseDomain}</code> sebagai identitas resmi ClickCore.
           </p>
           <div style={{ display: "flex", gap: 10, flexWrap: "wrap", alignItems: "center" }}>
@@ -114,27 +114,27 @@ export default function ConsoleDomainsPage() {
               value={baseDomain}
               onChange={(e) => setBaseDomain(e.target.value)}
               placeholder="clickcore.id"
-              style={{ padding: 10, borderRadius: 8, background: "#0f172a", color: "#fff", border: "1px solid #475569", minWidth: 240 }}
+              style={{ padding: 10, borderRadius: 8, background: "#ffffff", color: "#0f172a", border: "1px solid #cbd5e1", minWidth: 240 }}
             />
-            <label style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 13, color: "#cbd5e1", cursor: "pointer" }}>
+            <label style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 13, color: "#475569", cursor: "pointer" }}>
               <input type="checkbox" checked={syncExisting} onChange={(e) => setSyncExisting(e.target.checked)} />
               Sinkronkan semua subdomain tenant yang sudah ada
             </label>
-            <button type="submit" style={{ padding: "10px 18px", borderRadius: 8, border: "none", background: "#0284c7", color: "#fff", fontWeight: 700, cursor: "pointer" }}>
+            <button type="submit" style={{ padding: "10px 18px", borderRadius: 8, border: "none", background: "#0284c7", color: "#ffffff", fontWeight: 700, cursor: "pointer" }}>
               Simpan Domain Utama
             </button>
           </div>
           {reserved.length > 0 && (
-            <div style={{ marginTop: 12, fontSize: 12, color: "#94a3b8" }}>
+            <div style={{ marginTop: 12, fontSize: 12, color: "#64748b" }}>
               <strong>Reserved slugs:</strong> {reserved.sort().join(", ")}
             </div>
           )}
         </form>
 
-        <section style={{ background: "#1e293b", border: "1px solid #334155", borderRadius: 12, overflow: "hidden" }}>
+        <section style={{ background: "#ffffff", border: "1px solid #e2e8f0", borderRadius: 12, overflow: "hidden" }}>
           <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 14 }}>
             <thead>
-              <tr style={{ background: "#0f172a", textAlign: "left", color: "#94a3b8" }}>
+              <tr style={{ background: "#f1f5f9", textAlign: "left", color: "#475569" }}>
                 <th style={{ padding: 12 }}>Klub / Tenant</th>
                 <th style={{ padding: 12 }}>Status</th>
                 <th style={{ padding: 12 }}>Slug Subdomain</th>
@@ -144,10 +144,10 @@ export default function ConsoleDomainsPage() {
             </thead>
             <tbody>
               {clubs.map((c) => (
-                <tr key={c.tenant_id} style={{ borderTop: "1px solid #334155" }}>
+                <tr key={c.tenant_id} style={{ borderTop: "1px solid #e2e8f0" }}>
                   <td style={{ padding: 12, fontWeight: 700 }}>
                     {c.name}
-                    <div style={{ fontSize: 11, color: "#94a3b8", fontWeight: 400 }}>{c.type.toUpperCase()}</div>
+                    <div style={{ fontSize: 11, color: "#64748b", fontWeight: 400 }}>{c.type.toUpperCase()}</div>
                   </td>
                   <td style={{ padding: 12 }}>{c.status}</td>
                   <td style={{ padding: 12 }}>
@@ -155,13 +155,13 @@ export default function ConsoleDomainsPage() {
                       <input
                         value={slugEdits[c.tenant_id] ?? c.slug}
                         onChange={(e) => setSlugEdits({ ...slugEdits, [c.tenant_id]: e.target.value.toLowerCase() })}
-                        style={{ padding: "6px 8px", borderRadius: 6, background: "#0f172a", color: "#fff", border: "1px solid #475569", width: 130 }}
+                        style={{ padding: "6px 8px", borderRadius: 6, background: "#ffffff", color: "#0f172a", border: "1px solid #cbd5e1", width: 130 }}
                       />
-                      <span style={{ color: "#94a3b8", fontSize: 12 }}>.{baseDomain}</span>
+                      <span style={{ color: "#64748b", fontSize: 12 }}>.{baseDomain}</span>
                     </div>
                   </td>
-                  <td style={{ padding: 12, color: "#38bdf8", fontSize: 13 }}>
-                    <a href={`https://${c.host}`} target="_blank" rel="noreferrer" style={{ color: "#38bdf8", textDecoration: "none" }}>
+                  <td style={{ padding: 12, color: "#0284c7", fontSize: 13 }}>
+                    <a href={`https://${c.host}`} target="_blank" rel="noreferrer" style={{ color: "#0284c7", textDecoration: "none" }}>
                       {c.host}
                     </a>
                   </td>

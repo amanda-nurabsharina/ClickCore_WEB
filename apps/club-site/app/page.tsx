@@ -97,18 +97,18 @@ export default async function ClubSitePage() {
           alignItems: "center",
           justifyContent: "center",
           fontFamily: "system-ui, sans-serif",
-          background: "#0f172a",
-          color: "#f8fafc",
+          background: "#f8fafc",
+          color: "#0f172a",
           padding: "2rem",
           textAlign: "center",
         }}
       >
         <div>
-          <div style={{ fontSize: 12, fontWeight: 700, color: "#38bdf8", marginBottom: 8 }}>
+          <div style={{ fontSize: 12, fontWeight: 700, color: "#0284c7", marginBottom: 8 }}>
             CLICKCORE CLUB SITE
           </div>
           <h1 style={{ margin: "0 0 8px", fontSize: 26 }}>Website Klub Belum Terdaftar</h1>
-          <p style={{ color: "#94a3b8", maxWidth: 460 }}>
+          <p style={{ color: "#64748b", maxWidth: 460 }}>
             Domain <code>{host || "(unknown)"}</code> belum terhubung ke klub aktif di platform ClickCore.
           </p>
         </div>
@@ -149,15 +149,15 @@ export default async function ClubSitePage() {
       </header>
 
       {/* HERO */}
-      <section style={{ background: "#0f172a", color: "#f8fafc", padding: "5rem 2rem" }}>
+      <section style={{ background: "linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%)", color: "#0f172a", padding: "5rem 2rem", borderBottom: "1px solid #bae6fd" }}>
         <div style={{ maxWidth: 1120, margin: "0 auto" }}>
-          <span style={{ display: "inline-block", fontSize: 12, fontWeight: 800, color: "#38bdf8", marginBottom: 10 }}>
+          <span style={{ display: "inline-block", fontSize: 12, fontWeight: 800, color: primary, marginBottom: 10 }}>
             {hero?.badge_text || "KLUB RENANG RESMI"}
           </span>
           <h1 style={{ fontSize: 42, fontWeight: 900, margin: "0 0 14px", maxWidth: 720, lineHeight: 1.15 }}>
             {hero?.title || `Selamat Datang di ${clubName}`}
           </h1>
-          <p style={{ fontSize: 17, color: "#cbd5e1", maxWidth: 620, lineHeight: 1.6, margin: "0 0 24px" }}>
+          <p style={{ fontSize: 17, color: "#334155", maxWidth: 620, lineHeight: 1.6, margin: "0 0 24px" }}>
             {hero?.description || "Membentuk teknik renang yang tepat, disiplin latihan, dan prestasi kejuaraan sejak usia dini."}
           </p>
           <a
@@ -239,10 +239,10 @@ export default async function ClubSitePage() {
       )}
 
       {/* FOOTER */}
-      <footer id="kontak" style={{ background: "#0f172a", color: "#94a3b8", padding: "3rem 2rem", fontSize: 13 }}>
+      <footer id="kontak" style={{ background: "#f8fafc", borderTop: "1px solid #e2e8f0", color: "#64748b", padding: "3rem 2rem", fontSize: 13 }}>
         <div style={{ maxWidth: 1120, margin: "0 auto", display: "flex", justifyContent: "space-between", flexWrap: "wrap", gap: 16 }}>
           <div>
-            <strong style={{ color: "#fff", fontSize: 16 }}>{clubName}</strong>
+            <strong style={{ color: "#0f172a", fontSize: 16 }}>{clubName}</strong>
             <p style={{ maxWidth: 420 }}>{data.site.footer_description || "Klub Renang Resmi"}</p>
             <div>{data.site.address}</div>
             <div>{data.site.email}</div>
