@@ -1,10 +1,22 @@
 "use client";
 
 import Link from "next/link";
-import React, { useState } from "react";
+import { usePathname } from "next/navigation";
+import React, { useEffect, useState } from "react";
 
 export function HubLayout({ children }: { children: React.ReactNode }) {
+  const pathname = usePathname();
   const [openMenu, setOpenMenu] = useState<"produk" | "layanan" | null>(null);
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    setOpenMenu(null);
+  }, [pathname]);
+
+  function handleNavClick() {
+    setOpenMenu(null);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
 
   return (
     <div
@@ -12,7 +24,6 @@ export function HubLayout({ children }: { children: React.ReactNode }) {
         minHeight: "100vh",
         display: "flex",
         flexDirection: "column",
-        fontFamily: "system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
         color: "#0f172a",
         background: "#f8fafc",
       }}
@@ -22,11 +33,12 @@ export function HubLayout({ children }: { children: React.ReactNode }) {
       <header
         style={{
           borderBottom: "1px solid #e2e8f0",
-          background: "rgba(255,255,255,0.96)",
-          backdropFilter: "blur(8px)",
+          background: "rgba(255,255,255,0.92)",
+          backdropFilter: "blur(12px)",
           position: "sticky",
           top: 0,
           zIndex: 40,
+          transition: "box-shadow 200ms ease",
         }}
       >
         <div
@@ -44,6 +56,7 @@ export function HubLayout({ children }: { children: React.ReactNode }) {
           {/* BRAND */}
           <Link
             href="/"
+            onClick={handleNavClick}
             style={{
               display: "flex",
               alignItems: "center",
@@ -52,6 +65,7 @@ export function HubLayout({ children }: { children: React.ReactNode }) {
               color: "#0f172a",
               fontWeight: 800,
               fontSize: 17,
+              letterSpacing: "-0.02em",
             }}
           >
             <span
@@ -76,7 +90,16 @@ export function HubLayout({ children }: { children: React.ReactNode }) {
 
           {/* NAV */}
           <nav style={{ display: "flex", gap: 22, alignItems: "center", fontSize: 14, flexWrap: "wrap" }}>
-            <Link href="/" style={{ color: "#334155", textDecoration: "none", fontWeight: 600 }}>
+            <Link
+              href="/"
+              onClick={handleNavClick}
+              className="cc-nav-link"
+              style={{
+                color: pathname === "/" ? "#0284c7" : "#334155",
+                textDecoration: "none",
+                fontWeight: pathname === "/" ? 700 : 600,
+              }}
+            >
               Beranda
             </Link>
 
@@ -85,6 +108,7 @@ export function HubLayout({ children }: { children: React.ReactNode }) {
               <button
                 type="button"
                 onClick={() => setOpenMenu(openMenu === "produk" ? null : "produk")}
+                className="cc-nav-link"
                 style={{
                   background: "none",
                   border: "none",
@@ -96,12 +120,14 @@ export function HubLayout({ children }: { children: React.ReactNode }) {
                   display: "flex",
                   alignItems: "center",
                   gap: 4,
+                  fontFamily: "inherit",
                 }}
               >
                 Produk <span style={{ fontSize: 11 }}>▾</span>
               </button>
               {openMenu === "produk" && (
                 <div
+                  className="cc-dropdown"
                   style={{
                     position: "absolute",
                     top: "calc(100% + 12px)",
@@ -118,7 +144,8 @@ export function HubLayout({ children }: { children: React.ReactNode }) {
                 >
                   <Link
                     href="/tournament"
-                    onClick={() => setOpenMenu(null)}
+                    onClick={handleNavClick}
+                    className="cc-nav-link"
                     style={{ display: "flex", gap: 12, padding: 10, borderRadius: 10, textDecoration: "none", color: "#0f172a" }}
                   >
                     <span style={{ fontSize: 18, color: "#0284c7" }}>🏆</span>
@@ -129,7 +156,8 @@ export function HubLayout({ children }: { children: React.ReactNode }) {
                   </Link>
                   <Link
                     href="/club"
-                    onClick={() => setOpenMenu(null)}
+                    onClick={handleNavClick}
+                    className="cc-nav-link"
                     style={{ display: "flex", gap: 12, padding: 10, borderRadius: 10, textDecoration: "none", color: "#0f172a" }}
                   >
                     <span style={{ fontSize: 18, color: "#0284c7" }}>⚙️</span>
@@ -147,6 +175,7 @@ export function HubLayout({ children }: { children: React.ReactNode }) {
               <button
                 type="button"
                 onClick={() => setOpenMenu(openMenu === "layanan" ? null : "layanan")}
+                className="cc-nav-link"
                 style={{
                   background: "none",
                   border: "none",
@@ -158,12 +187,14 @@ export function HubLayout({ children }: { children: React.ReactNode }) {
                   display: "flex",
                   alignItems: "center",
                   gap: 4,
+                  fontFamily: "inherit",
                 }}
               >
                 Layanan Kami <span style={{ fontSize: 11 }}>▾</span>
               </button>
               {openMenu === "layanan" && (
                 <div
+                  className="cc-dropdown"
                   style={{
                     position: "absolute",
                     top: "calc(100% + 12px)",
@@ -180,7 +211,8 @@ export function HubLayout({ children }: { children: React.ReactNode }) {
                 >
                   <Link
                     href="/layanan/klasemen-turnamen"
-                    onClick={() => setOpenMenu(null)}
+                    onClick={handleNavClick}
+                    className="cc-nav-link"
                     style={{ display: "flex", gap: 12, padding: 10, borderRadius: 10, textDecoration: "none", color: "#0f172a" }}
                   >
                     <span style={{ fontSize: 18, color: "#0284c7" }}>🏆</span>
@@ -191,7 +223,8 @@ export function HubLayout({ children }: { children: React.ReactNode }) {
                   </Link>
                   <Link
                     href="/layanan/kemitraan-klub"
-                    onClick={() => setOpenMenu(null)}
+                    onClick={handleNavClick}
+                    className="cc-nav-link"
                     style={{ display: "flex", gap: 12, padding: 10, borderRadius: 10, textDecoration: "none", color: "#0f172a" }}
                   >
                     <span style={{ fontSize: 18, color: "#0284c7" }}>🏟️</span>
@@ -202,7 +235,8 @@ export function HubLayout({ children }: { children: React.ReactNode }) {
                   </Link>
                   <Link
                     href="/layanan/kemitraan-atlet"
-                    onClick={() => setOpenMenu(null)}
+                    onClick={handleNavClick}
+                    className="cc-nav-link"
                     style={{ display: "flex", gap: 12, padding: 10, borderRadius: 10, textDecoration: "none", color: "#0f172a" }}
                   >
                     <span style={{ fontSize: 18, color: "#ea580c" }}>🏅</span>
@@ -215,10 +249,28 @@ export function HubLayout({ children }: { children: React.ReactNode }) {
               )}
             </div>
 
-            <Link href="/clubs" style={{ color: "#334155", textDecoration: "none", fontWeight: 600 }}>
+            <Link
+              href="/clubs"
+              onClick={handleNavClick}
+              className="cc-nav-link"
+              style={{
+                color: pathname === "/clubs" ? "#0284c7" : "#334155",
+                textDecoration: "none",
+                fontWeight: pathname === "/clubs" ? 700 : 600,
+              }}
+            >
               Club Community
             </Link>
-            <Link href="/pricing" style={{ color: "#334155", textDecoration: "none", fontWeight: 600 }}>
+            <Link
+              href="/pricing"
+              onClick={handleNavClick}
+              className="cc-nav-link"
+              style={{
+                color: pathname === "/pricing" ? "#0284c7" : "#334155",
+                textDecoration: "none",
+                fontWeight: pathname === "/pricing" ? 700 : 600,
+              }}
+            >
               Penawaran
             </Link>
           </nav>
@@ -226,6 +278,8 @@ export function HubLayout({ children }: { children: React.ReactNode }) {
           {/* SINGLE CTA (No Masuk Portal) */}
           <Link
             href="/meets"
+            onClick={handleNavClick}
+            className="cc-btn"
             style={{
               padding: "9px 18px",
               borderRadius: 999,
@@ -242,7 +296,9 @@ export function HubLayout({ children }: { children: React.ReactNode }) {
         </div>
       </header>
 
-      <main style={{ flex: 1 }}>{children}</main>
+      <main key={pathname} className="cc-page-transition" style={{ flex: 1 }}>
+        {children}
+      </main>
 
       {/* BLUE GRADIENT FOOTER */}
       <footer style={{ padding: "2rem 1.5rem 3rem", background: "#f8fafc" }}>
@@ -279,6 +335,8 @@ export function HubLayout({ children }: { children: React.ReactNode }) {
               <Link
                 key={pill.label}
                 href={pill.href}
+                onClick={handleNavClick}
+                className="cc-btn"
                 style={{
                   padding: "7px 14px",
                   borderRadius: 999,
