@@ -13,6 +13,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/rankings",
     "/records",
     "/clubs",
+    "/layanan/klasemen-turnamen",
+    "/layanan/kemitraan-klub",
+    "/layanan/kemitraan-atlet",
   ];
   return routes.map((path) => ({
     url: `https://${baseDomain}${path}`,
