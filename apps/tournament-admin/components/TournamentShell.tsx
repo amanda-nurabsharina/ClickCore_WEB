@@ -20,12 +20,13 @@ export function TournamentShell({ children }: { children: React.ReactNode }) {
   const [slug, setSlug] = useState<string | undefined>(undefined);
 
   useEffect(() => {
-    apiFetch<{ claims: { tenant_id?: number; tslug?: string } }>("/api/v1/auth/me").then((res) => {
-      if (!res.success || !res.data?.claims?.tenant_id) {
+    apiFetch<{ claims: { tid?: number; tenant_id?: number; tslug?: string } }>("/api/v1/auth/me").then((res) => {
+      const tenantId = res.data?.claims?.tid ?? res.data?.claims?.tenant_id;
+      if (!res.success || !res.data || !tenantId) {
         router.push("/login");
         return;
       }
-      setSlug(res.data.claims.tslug);
+      setSlug(res.data?.claims?.tslug);
     });
   }, [router]);
 

@@ -21,7 +21,7 @@ const CLUB_NAV: NavItem[] = [
 
 export interface MePayload {
   user: { id: number; full_name: string; email: string };
-  claims: { tenant_id?: number; tslug?: string; role?: string };
+  claims: { tid?: number; tenant_id?: number; tslug?: string; role?: string };
 }
 
 export function ClubShell({ children }: { children: React.ReactNode }) {
@@ -30,7 +30,8 @@ export function ClubShell({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     apiFetch<MePayload>("/api/v1/auth/me").then((res) => {
-      if (!res.success || !res.data?.claims?.tenant_id) {
+      const tenantId = res.data?.claims?.tid ?? res.data?.claims?.tenant_id;
+      if (!res.success || !res.data || !tenantId) {
         router.push("/login");
         return;
       }
