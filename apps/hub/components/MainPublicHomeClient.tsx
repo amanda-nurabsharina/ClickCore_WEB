@@ -207,7 +207,23 @@ export function MainPublicHomeClient({
     <div style={{ background: "linear-gradient(180deg, #f8fafc 0%, #ffffff 35%, #f8fafc 100%)", color: "#0f172a" }}>
       {/* 1. HERO 2-SLIDE SHOWCASE */}
       <section style={{ maxWidth: 1200, margin: "0 auto", padding: "2rem 1.5rem 1rem" }}>
-        <div style={{ background: "linear-gradient(135deg, #f0f9ff 0%, #ffffff 55%, #e0f2fe 100%)", border: "1px solid #bae6fd", borderRadius: 24, padding: "2rem", boxShadow: "0 14px 36px rgba(2,132,199,0.08)" }}>
+        <div
+          style={{
+            background:
+              slideIdx === 0
+                ? "linear-gradient(135deg, #073357 0%, #0284c7 100%)"
+                : "linear-gradient(135deg, #f0f9ff 0%, #ffffff 55%, #e0f2fe 100%)",
+            border: slideIdx === 0 ? "1px solid #0284c7" : "1px solid #bae6fd",
+            color: slideIdx === 0 ? "#ffffff" : "#0f172a",
+            borderRadius: 24,
+            padding: "2rem 2.25rem",
+            boxShadow:
+              slideIdx === 0
+                ? "0 18px 40px rgba(2,132,199,0.22)"
+                : "0 14px 36px rgba(2,132,199,0.08)",
+            transition: "background 0.35s ease, color 0.25s ease",
+          }}
+        >
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))", gap: 28, alignItems: "center" }}>
             {slideIdx === 1 ? (
               <div>
@@ -226,7 +242,7 @@ export function MainPublicHomeClient({
                   <span>✓ {hero.slide2_bullet2}</span>
                 </div>
                 <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
-                  <Link href="/club" className="cc-btn" style={{ padding: "10px 18px", borderRadius: 999, background: "#072238", color: "#fff", textDecoration: "none", fontSize: 13, fontWeight: 700 }}>
+                  <Link href="/club" className="cc-btn" style={{ padding: "10px 18px", borderRadius: 999, background: "linear-gradient(135deg, #0ea5e9, #0284c7)", color: "#fff", textDecoration: "none", fontSize: 13, fontWeight: 700, boxShadow: "0 6px 16px rgba(2,132,199,0.24)" }}>
                     {hero.slide2_cta_primary}
                   </Link>
                   <Link href="/signup" className="cc-btn" style={{ padding: "10px 18px", borderRadius: 999, background: "#0284c7", color: "#fff", textDecoration: "none", fontSize: 13, fontWeight: 700 }}>
@@ -236,24 +252,27 @@ export function MainPublicHomeClient({
               </div>
             ) : (
               <div>
-                <div style={{ fontSize: 12, fontWeight: 700, color: "#0284c7", marginBottom: 10 }}>
-                  {hero.slide1_badge}
+                <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap", fontSize: 12, fontWeight: 700, color: "#bae6fd", marginBottom: 12 }}>
+                  <span>{hero.slide1_badge}</span>
+                  <span style={{ padding: "3px 10px", borderRadius: 999, background: "rgba(255,255,255,0.14)", color: "#e0f2fe", fontSize: 11 }}>
+                    Live Scoreboard
+                  </span>
                 </div>
-                <h1 style={{ fontSize: "clamp(1.8rem, 3.4vw, 2.55rem)", fontWeight: 900, lineHeight: 1.15, margin: "0 0 14px", letterSpacing: "-0.025em" }}>
+                <h1 style={{ fontSize: "clamp(1.85rem, 3.5vw, 2.65rem)", fontWeight: 900, lineHeight: 1.14, margin: "0 0 14px", letterSpacing: "-0.025em", color: "#ffffff" }}>
                   {hero.slide1_title}
                 </h1>
-                <p style={{ fontSize: 14.5, color: "#475569", lineHeight: 1.65, margin: "0 0 16px" }}>
+                <p style={{ fontSize: 14.5, color: "#e0f2fe", lineHeight: 1.65, margin: "0 0 16px" }}>
                   {hero.slide1_desc}
                 </p>
-                <div style={{ display: "flex", gap: 16, flexWrap: "wrap", fontSize: 12, color: "#334155", marginBottom: 18 }}>
+                <div style={{ display: "flex", gap: 16, flexWrap: "wrap", fontSize: 12, color: "#bae6fd", marginBottom: 20 }}>
                   <span>✓ {hero.slide1_bullet1}</span>
                   <span>✓ {hero.slide1_bullet2}</span>
                 </div>
                 <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
-                  <Link href="/hub" className="cc-btn" style={{ padding: "10px 18px", borderRadius: 999, background: "#072238", color: "#fff", textDecoration: "none", fontSize: 13, fontWeight: 700 }}>
+                  <Link href="/hub" className="cc-btn" style={{ padding: "10px 18px", borderRadius: 999, background: "#ffffff", color: "#0284c7", textDecoration: "none", fontSize: 13, fontWeight: 800 }}>
                     {hero.slide1_cta_primary}
                   </Link>
-                  <Link href="/meets" className="cc-btn" style={{ padding: "10px 18px", borderRadius: 999, background: "#0284c7", color: "#fff", textDecoration: "none", fontSize: 13, fontWeight: 700 }}>
+                  <Link href="/meets" className="cc-btn" style={{ padding: "10px 18px", borderRadius: 999, background: "#ea580c", color: "#fff", textDecoration: "none", fontSize: 13, fontWeight: 700 }}>
                     {hero.slide1_cta_secondary}
                   </Link>
                 </div>
@@ -261,10 +280,10 @@ export function MainPublicHomeClient({
             )}
 
             {/* RIGHT PREVIEW FRAME */}
-            <div style={{ background: "#ffffff", border: "1px solid #cbd5e1", borderRadius: 16, overflow: "hidden", boxShadow: "0 14px 30px rgba(15,23,42,0.08)" }}>
-              <div style={{ background: "#072238", color: "#fff", padding: "10px 14px", fontSize: 11.5, display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+            <div style={{ background: "#ffffff", border: "1px solid rgba(255,255,255,0.28)", borderRadius: 16, overflow: "hidden", boxShadow: "0 16px 34px rgba(15,23,42,0.14)", color: "#0f172a" }}>
+              <div style={{ background: slideIdx === 0 ? "#0369a1" : "#072238", color: "#fff", padding: "10px 14px", fontSize: 11.5, display: "flex", justifyContent: "space-between", alignItems: "center" }}>
                 <span>● ● ● &nbsp; {slideIdx === 1 ? "ClickCore Club · Admin Workspace" : "ClickCore Hub · Meet Operations"}</span>
-                <span style={{ color: "#7dd3fc", fontWeight: 700 }}>{slideIdx === 1 ? "Master · Atlet · Raport · Kas" : "Heat · Timer · Scoreboard"}</span>
+                <span style={{ color: "#bae6fd", fontWeight: 700 }}>{slideIdx === 1 ? "Master · Atlet · Raport · Kas" : "Heat · Timer · Scoreboard"}</span>
               </div>
               <div style={{ padding: 16, background: "#f8fafc", display: "grid", gap: 10 }}>
                 <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 8 }}>
@@ -282,7 +301,7 @@ export function MainPublicHomeClient({
                 </div>
                 <div style={{ background: "#fff", border: "1px solid #e2e8f0", borderRadius: 10, padding: 12 }}>
                   <div style={{ fontSize: 11, fontWeight: 800, color: "#0284c7", marginBottom: 6 }}>
-                    {slideIdx === 1 ? "SINKRONISASI END-TO-END" : "LIVE ARENA SCOREBOARD"}
+                    {slideIdx === 1 ? "SINKRONISASI END-TO-END" : "OPERASIONAL KEJUARAAN TERINTEGRASI"}
                   </div>
                   <div style={{ fontSize: 12.5, color: "#334155", lineHeight: 1.5 }}>
                     {slideIdx === 1
@@ -290,6 +309,10 @@ export function MainPublicHomeClient({
                       : "Penyusunan buku acara otomatis 3–12 lintasan, form timer 6-slip, dan publikasi klasemen resmi real-time."}
                   </div>
                 </div>
+              </div>
+              <div style={{ background: "#ffffff", borderTop: "1px solid #e2e8f0", padding: "10px 16px", display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: 12 }}>
+                <strong style={{ color: "#0f172a" }}>{slideIdx === 1 ? "Sistem Operasional Klub & Akademi" : "Operasional Kejuaraan Terintegrasi"}</strong>
+                <span style={{ color: "#0284c7", fontWeight: 700 }}>{slideIdx === 1 ? "Master · Atlet · Raport · Kas" : "3–12 Line · Live Arena"}</span>
               </div>
             </div>
           </div>
