@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { apiFetch } from "@clickcore/api-client";
-import { ExternalLink, Globe, HelpCircle, Layers, ListChecks, Plus, Save, Sparkles, Trash2 } from "lucide-react";
+import { ExternalLink, Globe, HelpCircle, Layers, ListChecks, Plus, Save, Sparkles, Trash2, Upload } from "lucide-react";
 import { ConsoleShell } from "@/components/ConsoleShell";
 import {
   DEFAULT_MAIN_ECOSYSTEM,
@@ -135,6 +135,18 @@ export default function ConsolePublicCmsPage() {
     else notify(res.message || "Gagal menyimpan perubahan.", true);
   }
 
+  function handleHeroImageUpload(field: "slide1_image_url" | "slide2_image_url", e: React.ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      if (typeof reader.result === "string") {
+        setHero((prev) => ({ ...prev, [field]: reader.result as string }));
+      }
+    };
+    reader.readAsDataURL(file);
+  }
+
   const TABS: Array<{ id: PublicCmsTab; label: string; icon: any }> = [
     { id: "hero", label: "Hero 2-Slide", icon: Sparkles },
     { id: "ecosystem", label: "Ekosistem & Kartu", icon: Globe },
@@ -224,6 +236,21 @@ export default function ConsolePublicCmsPage() {
               <input value={hero.slide1_cta_primary} onChange={(e) => setHero({ ...hero, slide1_cta_primary: e.target.value })} style={inputStyle} />
               <input value={hero.slide1_cta_secondary} onChange={(e) => setHero({ ...hero, slide1_cta_secondary: e.target.value })} style={inputStyle} />
             </div>
+            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 }}>
+              <div><label style={labelStyle}>Caption Kiri Preview Slide 01</label><input value={hero.slide1_caption_left} onChange={(e) => setHero({ ...hero, slide1_caption_left: e.target.value })} style={inputStyle} /></div>
+              <div><label style={labelStyle}>Caption Kanan Preview Slide 01</label><input value={hero.slide1_caption_right} onChange={(e) => setHero({ ...hero, slide1_caption_right: e.target.value })} style={inputStyle} /></div>
+            </div>
+            <div>
+              <label style={labelStyle}>Gambar Preview Slide 01 (URL atau Upload)</label>
+              <div style={{ display: "flex", gap: 10, alignItems: "center", flexWrap: "wrap" }}>
+                {hero.slide1_image_url && <img src={hero.slide1_image_url} alt="Preview Slide 01" style={{ width: 96, height: 60, objectFit: "cover", borderRadius: 8, border: "1px solid #cbd5e1" }} />}
+                <input value={hero.slide1_image_url} onChange={(e) => setHero({ ...hero, slide1_image_url: e.target.value })} style={{ ...inputStyle, flex: 1, minWidth: 200 }} />
+                <label style={{ ...secondaryBtn, cursor: "pointer" }}>
+                  <Upload size={14} /> Upload Gambar
+                  <input type="file" accept="image/*" onChange={(e) => handleHeroImageUpload("slide1_image_url", e)} style={{ display: "none" }} />
+                </label>
+              </div>
+            </div>
           </div>
 
           <div style={{ padding: 14, borderRadius: 12, background: "#f8fafc", border: "1px solid #e2e8f0", display: "grid", gap: 10 }}>
@@ -237,6 +264,21 @@ export default function ConsolePublicCmsPage() {
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 }}>
               <input value={hero.slide2_cta_primary} onChange={(e) => setHero({ ...hero, slide2_cta_primary: e.target.value })} style={inputStyle} />
               <input value={hero.slide2_cta_secondary} onChange={(e) => setHero({ ...hero, slide2_cta_secondary: e.target.value })} style={inputStyle} />
+            </div>
+            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 }}>
+              <div><label style={labelStyle}>Caption Kiri Preview Slide 02</label><input value={hero.slide2_caption_left} onChange={(e) => setHero({ ...hero, slide2_caption_left: e.target.value })} style={inputStyle} /></div>
+              <div><label style={labelStyle}>Caption Kanan Preview Slide 02</label><input value={hero.slide2_caption_right} onChange={(e) => setHero({ ...hero, slide2_caption_right: e.target.value })} style={inputStyle} /></div>
+            </div>
+            <div>
+              <label style={labelStyle}>Gambar Preview Slide 02 (URL atau Upload)</label>
+              <div style={{ display: "flex", gap: 10, alignItems: "center", flexWrap: "wrap" }}>
+                {hero.slide2_image_url && <img src={hero.slide2_image_url} alt="Preview Slide 02" style={{ width: 96, height: 60, objectFit: "cover", borderRadius: 8, border: "1px solid #cbd5e1" }} />}
+                <input value={hero.slide2_image_url} onChange={(e) => setHero({ ...hero, slide2_image_url: e.target.value })} style={{ ...inputStyle, flex: 1, minWidth: 200 }} />
+                <label style={{ ...secondaryBtn, cursor: "pointer" }}>
+                  <Upload size={14} /> Upload Gambar
+                  <input type="file" accept="image/*" onChange={(e) => handleHeroImageUpload("slide2_image_url", e)} style={{ display: "none" }} />
+                </label>
+              </div>
             </div>
           </div>
 

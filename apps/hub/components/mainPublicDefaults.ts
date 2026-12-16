@@ -6,6 +6,9 @@ export interface MainHeroConfig {
   slide1_bullet2: string;
   slide1_cta_primary: string;
   slide1_cta_secondary: string;
+  slide1_image_url: string;
+  slide1_caption_left: string;
+  slide1_caption_right: string;
   slide2_badge: string;
   slide2_price_hint: string;
   slide2_title: string;
@@ -14,6 +17,9 @@ export interface MainHeroConfig {
   slide2_bullet2: string;
   slide2_cta_primary: string;
   slide2_cta_secondary: string;
+  slide2_image_url: string;
+  slide2_caption_left: string;
+  slide2_caption_right: string;
 }
 
 export interface MainEcosystemConfig {
@@ -71,6 +77,9 @@ export const DEFAULT_MAIN_HERO: MainHeroConfig = {
   slide1_bullet2: "Live Scoreboard & E-Sertifikat QR",
   slide1_cta_primary: "ClickCore Hub →",
   slide1_cta_secondary: "Cari & Daftar Lomba",
+  slide1_image_url: "https://images.unsplash.com/photo-1530549387789-4c1017266635?q=80&w=1400&auto=format&fit=crop",
+  slide1_caption_left: "Operasional Kejuaraan Terintegrasi",
+  slide1_caption_right: "3–12 Line · Live Arena",
   slide2_badge: "Slide 02 · ClickCore Club · Software Manajemen Klub",
   slide2_price_hint: "Mulai Rp 15rb/atlet/bln",
   slide2_title: "Kelola Master Atlet, Time Trial, Raport Resmi & Kas Klub Dalam Satu Layar",
@@ -80,6 +89,9 @@ export const DEFAULT_MAIN_HERO: MainHeroConfig = {
   slide2_bullet2: "Terhubung otomatis ke klasemen & Club Community",
   slide2_cta_primary: "ClickCore Club →",
   slide2_cta_secondary: "Daftarkan Club",
+  slide2_image_url: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=1400&auto=format&fit=crop",
+  slide2_caption_left: "Sistem Operasional Klub & Akademi",
+  slide2_caption_right: "Master · Atlet · Raport · Kas",
 };
 
 export const DEFAULT_MAIN_ECOSYSTEM: MainEcosystemConfig = {

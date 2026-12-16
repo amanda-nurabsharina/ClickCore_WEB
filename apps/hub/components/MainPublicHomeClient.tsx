@@ -279,40 +279,18 @@ export function MainPublicHomeClient({
               </div>
             )}
 
-            {/* RIGHT PREVIEW FRAME */}
-            <div style={{ background: "#ffffff", border: "1px solid rgba(255,255,255,0.28)", borderRadius: 16, overflow: "hidden", boxShadow: "0 16px 34px rgba(15,23,42,0.14)", color: "#0f172a" }}>
-              <div style={{ background: slideIdx === 0 ? "#0369a1" : "#072238", color: "#fff", padding: "10px 14px", fontSize: 11.5, display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                <span>● ● ● &nbsp; {slideIdx === 1 ? "ClickCore Club · Admin Workspace" : "ClickCore Hub · Meet Operations"}</span>
-                <span style={{ color: "#bae6fd", fontWeight: 700 }}>{slideIdx === 1 ? "Master · Atlet · Raport · Kas" : "Heat · Timer · Scoreboard"}</span>
+            {/* RIGHT PREVIEW IMAGE CARD */}
+            <div style={{ background: "#ffffff", border: "1px solid rgba(255,255,255,0.35)", borderRadius: 18, overflow: "hidden", boxShadow: "0 18px 38px rgba(15,23,42,0.16)", color: "#0f172a", padding: 10 }}>
+              <div style={{ borderRadius: 12, overflow: "hidden", background: "#f1f5f9", height: 270 }}>
+                <img
+                  src={slideIdx === 1 ? hero.slide2_image_url : hero.slide1_image_url}
+                  alt={slideIdx === 1 ? hero.slide2_caption_left : hero.slide1_caption_left}
+                  style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
+                />
               </div>
-              <div style={{ padding: 16, background: "#f8fafc", display: "grid", gap: 10 }}>
-                <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 8 }}>
-                  {[
-                    { k: "ATLET AKTIF", v: String(stats.athletes || 14) },
-                    { k: "KLUB RESMI", v: String(stats.clubs || 5) },
-                    { k: "AGENDA LOMBA", v: String(stats.meets || 5) },
-                    { k: "HASIL RESMI", v: String(stats.official_results || 80) },
-                  ].map((m) => (
-                    <div key={m.k} style={{ background: "#fff", border: "1px solid #e2e8f0", borderRadius: 10, padding: 10 }}>
-                      <div style={{ fontSize: 9.5, fontWeight: 700, color: "#64748b" }}>{m.k}</div>
-                      <div style={{ fontSize: 18, fontWeight: 900, color: "#0284c7", marginTop: 2 }}>{m.v}</div>
-                    </div>
-                  ))}
-                </div>
-                <div style={{ background: "#fff", border: "1px solid #e2e8f0", borderRadius: 10, padding: 12 }}>
-                  <div style={{ fontSize: 11, fontWeight: 800, color: "#0284c7", marginBottom: 6 }}>
-                    {slideIdx === 1 ? "SINKRONISASI END-TO-END" : "OPERASIONAL KEJUARAAN TERINTEGRASI"}
-                  </div>
-                  <div style={{ fontSize: 12.5, color: "#334155", lineHeight: 1.5 }}>
-                    {slideIdx === 1
-                      ? "Biodata atlet, KU I–V, dan Personal Best (PB) Time Trial otomatis tersambung ke pendaftaran kejuaraan di ClickCore Hub."
-                      : "Penyusunan buku acara otomatis 3–12 lintasan, form timer 6-slip, dan publikasi klasemen resmi real-time."}
-                  </div>
-                </div>
-              </div>
-              <div style={{ background: "#ffffff", borderTop: "1px solid #e2e8f0", padding: "10px 16px", display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: 12 }}>
-                <strong style={{ color: "#0f172a" }}>{slideIdx === 1 ? "Sistem Operasional Klub & Akademi" : "Operasional Kejuaraan Terintegrasi"}</strong>
-                <span style={{ color: "#0284c7", fontWeight: 700 }}>{slideIdx === 1 ? "Master · Atlet · Raport · Kas" : "3–12 Line · Live Arena"}</span>
+              <div style={{ background: "#ffffff", padding: "12px 10px 4px", display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: 12.5, gap: 8, flexWrap: "wrap" }}>
+                <strong style={{ color: "#0f172a" }}>{slideIdx === 1 ? hero.slide2_caption_left : hero.slide1_caption_left}</strong>
+                <span style={{ color: "#0284c7", fontWeight: 700 }}>{slideIdx === 1 ? hero.slide2_caption_right : hero.slide1_caption_right}</span>
               </div>
             </div>
           </div>
