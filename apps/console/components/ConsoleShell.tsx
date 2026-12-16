@@ -4,11 +4,12 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { AdminShell, NavItem } from "@clickcore/ui";
 import { apiFetch } from "@clickcore/api-client";
-import { CheckSquare, CreditCard, ExternalLink, Globe, LayoutDashboard, Palette } from "lucide-react";
+import { CheckSquare, CreditCard, ExternalLink, Globe, Layers, LayoutDashboard, Palette } from "lucide-react";
 
 const CONSOLE_NAV: NavItem[] = [
   { group: "UTAMA", href: "/", label: "Dashboard & Tenant", icon: <LayoutDashboard size={16} /> },
-  { group: "CLICKCORE HUB", href: "/hub-cms", label: "CMS ClickCore Hub", icon: <Palette size={16} /> },
+  { group: "CLICKCORE HUB", href: "/hub-cms", label: "CMS Hub (Landing)", icon: <Palette size={16} /> },
+  { group: "CLICKCORE HUB", href: "/club-product-cms", label: "CMS Produk Club", icon: <Layers size={16} /> },
   { group: "CLICKCORE HUB", href: "/approvals", label: "Approval Turnamen", icon: <CheckSquare size={16} /> },
   { group: "PLATFORM & INFRASTRUKTUR", href: "/domains", label: "Domain & Subdomain", icon: <Globe size={16} /> },
   { group: "PLATFORM & INFRASTRUKTUR", href: "/billing", label: "Langganan & Billing", icon: <CreditCard size={16} /> },
