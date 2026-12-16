@@ -14,11 +14,33 @@ interface PublicSitePayload {
   site: {
     app_name?: string;
     app_tagline?: string;
+    logo_url?: string;
     wa_number?: string;
     footer_description?: string;
+    footer_text?: string;
     email?: string;
     address?: string;
   };
+  sections?: Array<{
+    section_code: string;
+    badge_text?: string;
+    title?: string;
+    description?: string;
+    sort_order: number;
+    is_published: boolean;
+    content_payload?: {
+      badge_text?: string;
+      title_prefix?: string;
+      title_highlight?: string;
+      subtitle?: string;
+      features?: string[];
+      cta_primary_text?: string;
+      cta_primary_url?: string;
+      cta_secondary_text?: string;
+      cta_secondary_url?: string;
+      stats?: Array<{ value: string; label: string }>;
+    };
+  }>;
   menus: Array<{ id: number; name: string; url: string }>;
   banners: Array<{
     id: number;
@@ -117,18 +139,31 @@ export default async function ClubSitePage() {
   }
 
   const primary = data.tenant.theme_json?.primary || "#0284c7";
-  const clubName = data.site.app_name || data.tenant.name;
+  const clubName = data.site?.app_name || data.tenant.name;
   const hero = data.banners?.[0];
-  const waLink = data.site.wa_number ? `https://wa.me/${data.site.wa_number.replace(/[^0-9]/g, "")}` : "#kontak";
+  const heroSec = data.sections?.find((s) => s.section_code === "hero");
+  const heroCfg = heroSec?.content_payload;
+  const waLink = data.site?.wa_number ? `https://wa.me/${data.site.wa_number.replace(/[^0-9]/g, "")}` : "#kontak";
+  const isSectionVisible = (code: string) => {
+    const found = data.sections?.find((s) => s.section_code === code);
+    return found ? found.is_published : true;
+  };
+  const sectionTitle = (code: string, fallback: string) =>
+    data.sections?.find((s) => s.section_code === code)?.title || fallback;
 
   return (
-    <div style={{ fontFamily: "system-ui, -apple-system, sans-serif", color: "#0f172a", background: "#ffffff" }}>
+    <div style={{ fontFamily: "var(--font-jakarta), system-ui, -apple-system, sans-serif", color: "#0f172a", background: "#ffffff" }}>
       {/* HEADER */}
-      <header style={{ borderBottom: "1px solid #e2e8f0", padding: "1rem 2rem", position: "sticky", top: 0, background: "#ffffff", zIndex: 20 }}>
-        <div style={{ maxWidth: 1120, margin: "0 auto", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-          <div>
-            <strong style={{ fontSize: 18, color: primary }}>{clubName}</strong>
-            {data.site.app_tagline && <div style={{ fontSize: 12, color: "#64748b" }}>{data.site.app_tagline}</div>}
+      <header style={{ borderBottom: "1px solid #e2e8f0", padding: "1rem 2rem", position: "sticky", top: 0, background: "rgba(255,255,255,0.95)", backdropFilter: "blur(8px)", zIndex: 20 }}>
+        <div style={{ maxWidth: 1120, margin: "0 auto", display: "flex", justifyContent: "space-between", alignItems: "center", gap: 16 }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+            {(data.site?.logo_url || data.tenant.logo_url) && (
+              <img src={data.site?.logo_url || data.tenant.logo_url} alt={clubName} style={{ width: 40, height: 40, borderRadius: 10, objectFit: "contain", background: "#f8fafc", border: "1px solid #e2e8f0" }} />
+            )}
+            <div>
+              <strong style={{ fontSize: 18, color: primary }}>{clubName}</strong>
+              {data.site?.app_tagline && <div style={{ fontSize: 12, color: "#64748b" }}>{data.site.app_tagline}</div>}
+            </div>
           </div>
           <nav style={{ display: "flex", gap: 20, alignItems: "center", fontSize: 14 }}>
             {data.menus?.map((m) => (
@@ -149,30 +184,66 @@ export default async function ClubSitePage() {
       </header>
 
       {/* HERO */}
-      <section style={{ background: "linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%)", color: "#0f172a", padding: "5rem 2rem", borderBottom: "1px solid #bae6fd" }}>
-        <div style={{ maxWidth: 1120, margin: "0 auto" }}>
-          <span style={{ display: "inline-block", fontSize: 12, fontWeight: 800, color: primary, marginBottom: 10 }}>
-            {hero?.badge_text || "KLUB RENANG RESMI"}
-          </span>
-          <h1 style={{ fontSize: 42, fontWeight: 900, margin: "0 0 14px", maxWidth: 720, lineHeight: 1.15 }}>
-            {hero?.title || `Selamat Datang di ${clubName}`}
-          </h1>
-          <p style={{ fontSize: 17, color: "#334155", maxWidth: 620, lineHeight: 1.6, margin: "0 0 24px" }}>
-            {hero?.description || "Membentuk teknik renang yang tepat, disiplin latihan, dan prestasi kejuaraan sejak usia dini."}
-          </p>
-          <a
-            href={hero?.cta_primary_url || waLink}
-            style={{ display: "inline-block", padding: "12px 24px", borderRadius: 10, background: primary, color: "#fff", textDecoration: "none", fontWeight: 700 }}
-          >
-            {hero?.cta_primary_text || "Hubungi Kami via WhatsApp"}
-          </a>
-        </div>
-      </section>
+      {isSectionVisible("hero") && (
+        <section style={{ background: "linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%)", color: "#0f172a", padding: "4.5rem 2rem", borderBottom: "1px solid #bae6fd" }}>
+          <div style={{ maxWidth: 1120, margin: "0 auto", display: "grid", gridTemplateColumns: hero?.image_url ? "1.15fr 0.85fr" : "1fr", gap: 32, alignItems: "center" }}>
+            <div>
+              <span style={{ display: "inline-block", fontSize: 12, fontWeight: 800, color: primary, marginBottom: 10 }}>
+                {heroCfg?.badge_text || hero?.badge_text || "KLUB RENANG RESMI"}
+              </span>
+              <h1 style={{ fontSize: 40, fontWeight: 900, margin: "0 0 14px", maxWidth: 720, lineHeight: 1.15 }}>
+                {heroCfg?.title_prefix ? `${heroCfg.title_prefix} ${heroCfg.title_highlight || ""}`.trim() : hero?.title || `Selamat Datang di ${clubName}`}
+              </h1>
+              <p style={{ fontSize: 16.5, color: "#334155", maxWidth: 620, lineHeight: 1.6, margin: "0 0 20px" }}>
+                {heroCfg?.subtitle || hero?.description || "Membentuk teknik renang yang tepat, disiplin latihan, dan prestasi kejuaraan sejak usia dini."}
+              </p>
+              {heroCfg?.features && heroCfg.features.length > 0 && (
+                <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: 8, marginBottom: 22 }}>
+                  {heroCfg.features.map((f, i) => (
+                    <div key={i} style={{ fontSize: 13, fontWeight: 600, color: "#0f172a" }}>✓ {f}</div>
+                  ))}
+                </div>
+              )}
+              <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
+                <a
+                  href={heroCfg?.cta_primary_url || hero?.cta_primary_url || waLink}
+                  style={{ display: "inline-block", padding: "12px 24px", borderRadius: 10, background: primary, color: "#fff", textDecoration: "none", fontWeight: 700 }}
+                >
+                  {heroCfg?.cta_primary_text || hero?.cta_primary_text || "Hubungi Kami via WhatsApp"}
+                </a>
+                {heroCfg?.cta_secondary_text && (
+                  <a
+                    href={heroCfg.cta_secondary_url || "#program"}
+                    style={{ display: "inline-block", padding: "12px 24px", borderRadius: 10, background: "#fff", border: "1px solid #cbd5e1", color: "#0f172a", textDecoration: "none", fontWeight: 700 }}
+                  >
+                    {heroCfg.cta_secondary_text}
+                  </a>
+                )}
+              </div>
+              {heroCfg?.stats && heroCfg.stats.length > 0 && (
+                <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(110px, 1fr))", gap: 12, marginTop: 28 }}>
+                  {heroCfg.stats.map((st, i) => (
+                    <div key={i} style={{ background: "rgba(255,255,255,0.85)", border: "1px solid #bae6fd", borderRadius: 12, padding: "12px 14px" }}>
+                      <div style={{ fontSize: 22, fontWeight: 900, color: primary }}>{st.value}</div>
+                      <div style={{ fontSize: 12, color: "#475569", fontWeight: 600 }}>{st.label}</div>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+            {hero?.image_url && (
+              <div style={{ borderRadius: 18, overflow: "hidden", border: "1px solid #bae6fd", boxShadow: "0 12px 30px rgba(2,132,199,0.14)", background: "#fff" }}>
+                <img src={hero.image_url} alt={hero.title} style={{ width: "100%", height: 320, objectFit: "cover", display: "block" }} />
+              </div>
+            )}
+          </div>
+        </section>
+      )}
 
       {/* PROGRAMS */}
-      {data.programs?.length > 0 && (
+      {isSectionVisible("programs") && data.programs?.length > 0 && (
         <section id="program" style={{ padding: "4rem 2rem", maxWidth: 1120, margin: "0 auto" }}>
-          <h2 style={{ fontSize: 28, fontWeight: 800, marginBottom: 20 }}>Program Pelatihan</h2>
+          <h2 style={{ fontSize: 28, fontWeight: 800, marginBottom: 20 }}>{sectionTitle("programs", "Program Pelatihan")}</h2>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: 16 }}>
             {data.programs.map((p) => (
               <div key={p.id} style={{ border: "1px solid #e2e8f0", borderRadius: 12, padding: 20 }}>
@@ -187,10 +258,10 @@ export default async function ClubSitePage() {
       )}
 
       {/* COACHES */}
-      {data.coaches?.length > 0 && (
+      {isSectionVisible("coaches") && data.coaches?.length > 0 && (
         <section id="pelatih" style={{ background: "#f8fafc", padding: "4rem 2rem" }}>
           <div style={{ maxWidth: 1120, margin: "0 auto" }}>
-            <h2 style={{ fontSize: 28, fontWeight: 800, marginBottom: 20 }}>Tim Pelatih</h2>
+            <h2 style={{ fontSize: 28, fontWeight: 800, marginBottom: 20 }}>{sectionTitle("coaches", "Tim Pelatih")}</h2>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: 16 }}>
               {data.coaches.map((c) => (
                 <div key={c.id} style={{ background: "#fff", border: "1px solid #e2e8f0", borderRadius: 12, padding: 18 }}>
@@ -204,12 +275,29 @@ export default async function ClubSitePage() {
         </section>
       )}
 
+      {/* FACILITIES */}
+      {isSectionVisible("facilities") && data.facilities?.length > 0 && (
+        <section id="fasilitas" style={{ padding: "4rem 2rem", maxWidth: 1120, margin: "0 auto" }}>
+          <h2 style={{ fontSize: 28, fontWeight: 800, marginBottom: 20 }}>{sectionTitle("facilities", "Fasilitas Klub")}</h2>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: 16 }}>
+            {data.facilities.map((f) => (
+              <div key={f.id} style={{ border: "1px solid #e2e8f0", borderRadius: 12, padding: 20 }}>
+                {f.tag_text && <div style={{ fontSize: 11, fontWeight: 700, color: primary }}>{f.tag_text}</div>}
+                <h3 style={{ margin: "6px 0 6px", fontSize: 18 }}>{f.title}</h3>
+                {f.specs_text && <div style={{ fontSize: 13, fontWeight: 700, color: "#334155", marginBottom: 6 }}>{f.specs_text}</div>}
+                <p style={{ fontSize: 14, color: "#475569", lineHeight: 1.5, margin: 0 }}>{f.description}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
       {/* ACHIEVEMENTS & TESTIMONIALS */}
-      {(data.achievements?.length > 0 || data.testimonials?.length > 0) && (
+      {((isSectionVisible("achievements") && data.achievements?.length > 0) || (isSectionVisible("testimonials") && data.testimonials?.length > 0)) && (
         <section id="prestasi" style={{ padding: "4rem 2rem", maxWidth: 1120, margin: "0 auto" }}>
-          {data.achievements?.length > 0 && (
+          {isSectionVisible("achievements") && data.achievements?.length > 0 && (
             <>
-              <h2 style={{ fontSize: 28, fontWeight: 800, marginBottom: 16 }}>Rekam Jejak Prestasi</h2>
+              <h2 style={{ fontSize: 28, fontWeight: 800, marginBottom: 16 }}>{sectionTitle("achievements", "Rekam Jejak Prestasi")}</h2>
               <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: 14, marginBottom: 40 }}>
                 {data.achievements.map((a) => (
                   <div key={a.id} style={{ border: "1px solid #e2e8f0", borderRadius: 10, padding: 16 }}>
@@ -221,9 +309,9 @@ export default async function ClubSitePage() {
               </div>
             </>
           )}
-          {data.testimonials?.length > 0 && (
+          {isSectionVisible("testimonials") && data.testimonials?.length > 0 && (
             <>
-              <h2 style={{ fontSize: 28, fontWeight: 800, marginBottom: 16 }}>Testimoni</h2>
+              <h2 style={{ fontSize: 28, fontWeight: 800, marginBottom: 16 }}>{sectionTitle("testimonials", "Testimoni")}</h2>
               <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: 14 }}>
                 {data.testimonials.map((t) => (
                   <div key={t.id} style={{ background: "#f8fafc", border: "1px solid #e2e8f0", borderRadius: 10, padding: 16 }}>
@@ -243,11 +331,11 @@ export default async function ClubSitePage() {
         <div style={{ maxWidth: 1120, margin: "0 auto", display: "flex", justifyContent: "space-between", flexWrap: "wrap", gap: 16 }}>
           <div>
             <strong style={{ color: "#0f172a", fontSize: 16 }}>{clubName}</strong>
-            <p style={{ maxWidth: 420 }}>{data.site.footer_description || "Klub Renang Resmi"}</p>
-            <div>{data.site.address}</div>
-            <div>{data.site.email}</div>
+            <p style={{ maxWidth: 420 }}>{data.site?.footer_description || "Klub Renang Resmi"}</p>
+            <div>{data.site?.address}</div>
+            <div>{data.site?.email}</div>
           </div>
-          <div style={{ alignSelf: "flex-end" }}>Powered by ClickCore</div>
+          <div style={{ alignSelf: "flex-end" }}>{data.site?.footer_text || "Powered by ClickCore"}</div>
         </div>
       </footer>
     </div>

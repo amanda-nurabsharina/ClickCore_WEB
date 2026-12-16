@@ -1,40 +1,133 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { apiFetch } from "@clickcore/api-client";
+import { useState } from "react";
+import { Award, Building2, ExternalLink, GraduationCap, Image as ImageIcon, Layers, Menu as MenuIcon, MessageSquareQuote, Settings } from "lucide-react";
 import { ClubShell } from "@/components/ClubShell";
+import { SettingsManager } from "@/components/cms/SettingsManager";
+import { BannerManager } from "@/components/cms/BannerManager";
+import { AchievementManager, FacilityManager, MenuManager, ProgramManager, TestimonialManager } from "@/components/cms/ContentManagers";
+import { SectionOrderManager } from "@/components/cms/SectionOrderManager";
+
+type CmsTab = "settings" | "banners" | "menus" | "programs" | "facilities" | "achievements" | "testimonials" | "sections";
+
+const TABS: Array<{ id: CmsTab; label: string; icon: any }> = [
+  { id: "settings", label: "Pengaturan Umum", icon: Settings },
+  { id: "banners", label: "Hero & Banner", icon: ImageIcon },
+  { id: "menus", label: "Menu Navigasi", icon: MenuIcon },
+  { id: "programs", label: "Program Latihan", icon: GraduationCap },
+  { id: "facilities", label: "Fasilitas Klub", icon: Building2 },
+  { id: "achievements", label: "Prestasi", icon: Award },
+  { id: "testimonials", label: "Testimoni", icon: MessageSquareQuote },
+  { id: "sections", label: "Urutan Section", icon: Layers },
+];
 
 export default function ClubCmsPage() {
-  const [site, setSite] = useState({ app_name: "", app_tagline: "", wa_number: "", email: "", address: "", footer_description: "" });
-  const [msg, setMsg] = useState("");
+  const [activeTab, setActiveTab] = useState<CmsTab>("settings");
+  const [toast, setToast] = useState<{ msg: string; isErr?: boolean } | null>(null);
 
-  useEffect(() => {
-    apiFetch<typeof site>("/api/v1/cms/site").then((r) => {
-      if (r.data) setSite(r.data);
-    });
-  }, []);
-
-  async function save(e: React.FormEvent) {
-    e.preventDefault();
-    const res = await apiFetch("/api/v1/cms/site", { method: "POST", body: JSON.stringify(site) });
-    if (res.success) setMsg("Konfigurasi landing page klub berhasil disimpan.");
+  function notify(msg: string, isErr = false) {
+    setToast({ msg, isErr });
+    setTimeout(() => setToast(null), 4000);
   }
 
   return (
     <ClubShell>
-      <h1 style={{ margin: "0 0 16px", fontSize: 22, fontWeight: 800 }}>CMS Landing Page Klub</h1>
-      {msg && <div style={{ marginBottom: 12, padding: 10, background: "#ecfdf5", color: "#065f46", borderRadius: 8 }}>{msg}</div>}
-      <form onSubmit={save} style={{ background: "#fff", padding: 20, borderRadius: 12, border: "1px solid #e2e8f0", maxWidth: 600, display: "grid", gap: 12 }}>
-        <input placeholder="Nama Aplikasi / Klub" value={site.app_name} onChange={(e) => setSite({ ...site, app_name: e.target.value })} style={{ padding: 10, borderRadius: 8, border: "1px solid #cbd5e1" }} />
-        <input placeholder="Tagline" value={site.app_tagline} onChange={(e) => setSite({ ...site, app_tagline: e.target.value })} style={{ padding: 10, borderRadius: 8, border: "1px solid #cbd5e1" }} />
-        <input placeholder="Nomor WhatsApp (628...)" value={site.wa_number} onChange={(e) => setSite({ ...site, wa_number: e.target.value })} style={{ padding: 10, borderRadius: 8, border: "1px solid #cbd5e1" }} />
-        <input placeholder="Email" value={site.email} onChange={(e) => setSite({ ...site, email: e.target.value })} style={{ padding: 10, borderRadius: 8, border: "1px solid #cbd5e1" }} />
-        <input placeholder="Alamat" value={site.address} onChange={(e) => setSite({ ...site, address: e.target.value })} style={{ padding: 10, borderRadius: 8, border: "1px solid #cbd5e1" }} />
-        <textarea placeholder="Deskripsi Footer" value={site.footer_description} onChange={(e) => setSite({ ...site, footer_description: e.target.value })} style={{ padding: 10, borderRadius: 8, border: "1px solid #cbd5e1" }} />
-        <button type="submit" style={{ padding: 10, borderRadius: 8, border: "none", background: "#0284c7", color: "#fff", fontWeight: 700, cursor: "pointer" }}>
-          Simpan Pengaturan Website
-        </button>
-      </form>
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, flexWrap: "wrap", marginBottom: 18 }}>
+        <div>
+          <h1 style={{ margin: 0, fontSize: 22, fontWeight: 800 }}>CMS Landing Page Klub</h1>
+          <p style={{ margin: "4px 0 0", color: "#64748b", fontSize: 13 }}>
+            Atur tampilan website publik klub Anda: branding, hero banner, program, fasilitas, prestasi, testimoni, dan urutan section.
+          </p>
+        </div>
+        <a
+          href="http://localhost:3002"
+          target="_blank"
+          rel="noreferrer"
+          style={{
+            display: "inline-flex",
+            alignItems: "center",
+            gap: 6,
+            padding: "8px 14px",
+            borderRadius: 10,
+            border: "1px solid #cbd5e1",
+            background: "#ffffff",
+            color: "#0284c7",
+            textDecoration: "none",
+            fontSize: 13,
+            fontWeight: 700,
+          }}
+        >
+          <ExternalLink size={14} />
+          <span>Lihat Landing Page</span>
+        </a>
+      </div>
+
+      {toast && (
+        <div
+          style={{
+            marginBottom: 16,
+            padding: "10px 14px",
+            borderRadius: 10,
+            background: toast.isErr ? "#fef2f2" : "#ecfdf5",
+            border: `1px solid ${toast.isErr ? "#fecaca" : "#a7f3d0"}`,
+            color: toast.isErr ? "#dc2626" : "#065f46",
+            fontSize: 13,
+            fontWeight: 700,
+          }}
+        >
+          {toast.msg}
+        </div>
+      )}
+
+      <div
+        style={{
+          display: "flex",
+          gap: 8,
+          flexWrap: "wrap",
+          padding: 6,
+          background: "#ffffff",
+          border: "1px solid #e2e8f0",
+          borderRadius: 14,
+          marginBottom: 20,
+        }}
+      >
+        {TABS.map((t) => {
+          const Icon = t.icon;
+          const active = activeTab === t.id;
+          return (
+            <button
+              key={t.id}
+              type="button"
+              onClick={() => setActiveTab(t.id)}
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                gap: 7,
+                padding: "0.55rem 0.95rem",
+                borderRadius: 10,
+                border: "none",
+                background: active ? "#0284c7" : "transparent",
+                color: active ? "#ffffff" : "#475569",
+                fontSize: 13,
+                fontWeight: 700,
+                cursor: "pointer",
+              }}
+            >
+              <Icon size={15} />
+              <span>{t.label}</span>
+            </button>
+          );
+        })}
+      </div>
+
+      {activeTab === "settings" && <SettingsManager onNotify={notify} />}
+      {activeTab === "banners" && <BannerManager onNotify={notify} />}
+      {activeTab === "menus" && <MenuManager onNotify={notify} />}
+      {activeTab === "programs" && <ProgramManager onNotify={notify} />}
+      {activeTab === "facilities" && <FacilityManager onNotify={notify} />}
+      {activeTab === "achievements" && <AchievementManager onNotify={notify} />}
+      {activeTab === "testimonials" && <TestimonialManager onNotify={notify} />}
+      {activeTab === "sections" && <SectionOrderManager onNotify={notify} />}
     </ClubShell>
   );
 }
