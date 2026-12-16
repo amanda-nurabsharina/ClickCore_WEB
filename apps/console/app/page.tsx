@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { apiFetch } from "@clickcore/api-client";
+import { ConsoleShell } from "@/components/ConsoleShell";
 
 interface TenantDomain {
   id: number;
@@ -103,22 +104,9 @@ export default function ConsoleDashboardPage() {
     await loadData();
   }
 
-  async function handleLogout() {
-    await apiFetch("/api/v1/auth/logout", { method: "POST" });
-    router.push("/login");
-  }
-
   return (
-    <main
-      style={{
-        minHeight: "100vh",
-        background: "#f8fafc",
-        color: "#0f172a",
-        fontFamily: "system-ui, -apple-system, sans-serif",
-        padding: "2rem",
-      }}
-    >
-      <div style={{ maxWidth: 1120, margin: "0 auto" }}>
+    <ConsoleShell>
+      <div>
         <header
           style={{
             display: "flex",
@@ -126,83 +114,23 @@ export default function ConsoleDashboardPage() {
             alignItems: "center",
             flexWrap: "wrap",
             gap: 12,
-            marginBottom: "2rem",
+            marginBottom: "1.5rem",
           }}
         >
           <div>
-            <div style={{ fontSize: 12, fontWeight: 700, color: "#0284c7" }}>
-              CLICKCORE CONSOLE · INTERNAL
-            </div>
-            <h1 style={{ margin: "4px 0 0", fontSize: 26, fontWeight: 800 }}>
-              Manajemen Tenant &amp; Platform
+            <h1 style={{ margin: 0, fontSize: 24, fontWeight: 800 }}>
+              Dashboard Tenant &amp; Platform
             </h1>
+            <p style={{ margin: "4px 0 0", fontSize: 13, color: "#64748b" }}>
+              Kelola akun klub, organizer turnamen, dan status berlangganan.
+            </p>
           </div>
           <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-            <Link
-              href="/domains"
-              style={{
-                padding: "10px 14px",
-                borderRadius: 8,
-                border: "1px solid #cbd5e1",
-                background: "#ffffff",
-                color: "#334155",
-                textDecoration: "none",
-                fontWeight: 700,
-                fontSize: 14,
-              }}
-            >
-              Domains
-            </Link>
-            <Link
-              href="/billing"
-              style={{
-                padding: "10px 14px",
-                borderRadius: 8,
-                border: "1px solid #cbd5e1",
-                background: "#ffffff",
-                color: "#334155",
-                textDecoration: "none",
-                fontWeight: 700,
-                fontSize: 14,
-              }}
-            >
-              Billing
-            </Link>
-            <Link
-              href="/hub-cms"
-              style={{
-                padding: "10px 14px",
-                borderRadius: 8,
-                border: "1px solid #cbd5e1",
-                background: "#ffffff",
-                color: "#334155",
-                textDecoration: "none",
-                fontWeight: 700,
-                fontSize: 14,
-              }}
-            >
-              CMS Hub
-            </Link>
-            <Link
-              href="/approvals"
-              style={{
-                padding: "10px 14px",
-                borderRadius: 8,
-                border: "1px solid #0284c7",
-                background: "#f0f9ff",
-                color: "#0284c7",
-                textDecoration: "none",
-                fontWeight: 700,
-                fontSize: 14,
-              }}
-            >
-              Approval Turnamen
-            </Link>
             <button
               onClick={() => setShowCreate(true)}
               style={{
                 padding: "10px 16px",
-                borderRadius: 8,
+                borderRadius: 10,
                 border: "none",
                 background: "#0284c7",
                 color: "#ffffff",
@@ -211,20 +139,6 @@ export default function ConsoleDashboardPage() {
               }}
             >
               + Tambah Tenant
-            </button>
-            <button
-              onClick={handleLogout}
-              style={{
-                padding: "10px 14px",
-                borderRadius: 8,
-                border: "1px solid #fecaca",
-                background: "#fef2f2",
-                color: "#dc2626",
-                fontWeight: 600,
-                cursor: "pointer",
-              }}
-            >
-              Logout
             </button>
           </div>
         </header>
@@ -503,6 +417,6 @@ export default function ConsoleDashboardPage() {
           </div>
         )}
       </div>
-    </main>
+    </ConsoleShell>
   );
 }

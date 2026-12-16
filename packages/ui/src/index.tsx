@@ -8,6 +8,7 @@ export interface NavItem {
   href: string;
   label: string;
   group?: string;
+  icon?: React.ReactNode;
 }
 
 export function AdminShell({
@@ -16,6 +17,7 @@ export function AdminShell({
   tenantName,
   navItems,
   onLogout,
+  footerAction,
   children,
 }: {
   brand: string;
@@ -23,6 +25,7 @@ export function AdminShell({
   tenantName?: string;
   navItems: NavItem[];
   onLogout: () => void;
+  footerAction?: React.ReactNode;
   children: React.ReactNode;
 }) {
   const pathname = usePathname();
@@ -35,43 +38,56 @@ export function AdminShell({
         minHeight: "100vh",
         background: "#f8fafc",
         color: "#0f172a",
-        fontFamily: "system-ui, -apple-system, sans-serif",
+        fontFamily: "'Plus Jakarta Sans', system-ui, -apple-system, sans-serif",
       }}
     >
       <aside
         style={{
-          width: 256,
+          width: 268,
           background: "#ffffff",
           color: "#0f172a",
           borderRight: "1px solid #e2e8f0",
-          padding: "1.25rem",
+          padding: "1.25rem 1rem",
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
           flexShrink: 0,
+          position: "sticky",
+          top: 0,
+          height: "100vh",
+          boxSizing: "border-box",
+          overflowY: "auto",
         }}
       >
         <div>
-          <div style={{ paddingBottom: 16, borderBottom: "1px solid #e2e8f0", marginBottom: 16 }}>
-            <div style={{ fontSize: 11, fontWeight: 800, color: "#0284c7", letterSpacing: "0.08em" }}>
+          <div
+            style={{
+              padding: "0.85rem 0.95rem",
+              borderRadius: 14,
+              background: "linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%)",
+              border: "1px solid #bae6fd",
+              marginBottom: 20,
+            }}
+          >
+            <div style={{ fontSize: 10.5, fontWeight: 800, color: "#0284c7", letterSpacing: "0.09em" }}>
               {brand}
             </div>
-            <div style={{ fontSize: 16, fontWeight: 800, marginTop: 4, color: "#0f172a" }}>
+            <div style={{ fontSize: 15.5, fontWeight: 800, marginTop: 3, color: "#0f172a" }}>
               {tenantName || subtitle}
             </div>
           </div>
 
-          <nav style={{ display: "grid", gap: 16 }}>
+          <nav style={{ display: "grid", gap: 18 }}>
             {groups.map((grp) => (
               <div key={grp}>
                 <div
                   style={{
-                    fontSize: 10,
+                    fontSize: 10.5,
                     fontWeight: 800,
                     color: "#94a3b8",
                     letterSpacing: "0.08em",
-                    marginBottom: 6,
-                    paddingLeft: 8,
+                    marginBottom: 8,
+                    paddingLeft: 10,
                   }}
                 >
                   {grp}
@@ -86,17 +102,26 @@ export function AdminShell({
                           key={item.href}
                           href={item.href}
                           style={{
-                            display: "block",
-                            padding: "8px 12px",
-                            borderRadius: 8,
-                            fontSize: 13,
-                            fontWeight: active ? 700 : 500,
+                            display: "flex",
+                            alignItems: "center",
+                            gap: 10,
+                            padding: "9px 12px",
+                            borderRadius: 10,
+                            fontSize: 13.5,
+                            fontWeight: active ? 700 : 600,
                             textDecoration: "none",
-                            background: active ? "#0284c7" : "transparent",
+                            background: active ? "linear-gradient(135deg, #0284c7, #0369a1)" : "transparent",
                             color: active ? "#ffffff" : "#334155",
+                            boxShadow: active ? "0 4px 12px rgba(2, 132, 199, 0.22)" : "none",
+                            transition: "all 0.15s ease",
                           }}
                         >
-                          {item.label}
+                          {item.icon && (
+                            <span style={{ display: "inline-flex", opacity: active ? 1 : 0.75 }}>
+                              {item.icon}
+                            </span>
+                          )}
+                          <span>{item.label}</span>
                         </Link>
                       );
                     })}
@@ -106,8 +131,10 @@ export function AdminShell({
           </nav>
         </div>
 
-        <button
-          onClick={onLogout}
+        <div style={{ display: "grid", gap: 8, paddingTop: 16, borderTop: "1px solid #f1f5f9" }}>
+          {footerAction}
+          <button
+            onClick={onLogout}
           style={{
             width: "100%",
             padding: "9px 12px",
@@ -122,6 +149,7 @@ export function AdminShell({
         >
           Keluar (Logout)
         </button>
+        </div>
       </aside>
 
       <main style={{ flex: 1, padding: "2rem", overflowX: "auto" }}>{children}</main>

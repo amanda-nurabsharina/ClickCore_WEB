@@ -1,9 +1,9 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { apiFetch } from "@clickcore/api-client";
+import { ConsoleShell } from "@/components/ConsoleShell";
 
 interface ClubDomainRow {
   tenant_id: number;
@@ -90,14 +90,13 @@ export default function ConsoleDomainsPage() {
   }
 
   return (
-    <main style={{ minHeight: "100vh", background: "#f8fafc", color: "#0f172a", fontFamily: "system-ui, sans-serif", padding: "2rem" }}>
-      <div style={{ maxWidth: 1060, margin: "0 auto" }}>
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 20 }}>
-          <div>
-            <div style={{ fontSize: 12, fontWeight: 700, color: "#0284c7" }}>CLICKCORE CONSOLE · DOMAIN &amp; BRANDING</div>
-            <h1 style={{ margin: "4px 0 0", fontSize: 24, fontWeight: 800 }}>Setup Subdomain Klub (*.{baseDomain})</h1>
-          </div>
-          <Link href="/" style={{ color: "#0284c7", textDecoration: "none", fontWeight: 700 }}>← Kembali ke Console</Link>
+    <ConsoleShell>
+      <div>
+        <div style={{ marginBottom: 20 }}>
+          <h1 style={{ margin: 0, fontSize: 22, fontWeight: 800 }}>Setup Subdomain Klub (*.{baseDomain})</h1>
+          <p style={{ margin: "4px 0 0", fontSize: 13, color: "#64748b" }}>
+            Atur base domain dan mapping subdomain otomatis untuk setiap klub terdaftar.
+          </p>
         </div>
 
         {msg && <div style={{ marginBottom: 14, padding: 10, background: "#dcfce7", color: "#166534", borderRadius: 8 }}>{msg}</div>}
@@ -176,6 +175,6 @@ export default function ConsoleDomainsPage() {
           </table>
         </section>
       </div>
-    </main>
+    </ConsoleShell>
   );
 }
