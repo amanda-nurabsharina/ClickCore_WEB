@@ -4,6 +4,18 @@ import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { apiFetch } from "@clickcore/api-client";
 import { ChevronDown, ChevronLeft, ChevronRight, Pause, Play, Search } from "lucide-react";
+import {
+  DEFAULT_MAIN_ECOSYSTEM,
+  DEFAULT_MAIN_FAQS,
+  DEFAULT_MAIN_HERO,
+  DEFAULT_MAIN_SERVICES,
+  DEFAULT_MAIN_STEPS,
+  MainEcosystemConfig,
+  MainFaqItem,
+  MainHeroConfig,
+  MainServicesBannerConfig,
+  MainStepsConfig,
+} from "./mainPublicDefaults";
 
 interface HubStats {
   clubs: number;
@@ -96,11 +108,31 @@ export function MainPublicHomeClient({
   site,
   stats,
   featuredMeets,
+  cmsHero,
+  cmsEcosystem,
+  cmsSteps,
+  cmsServices,
+  cmsFaqs,
 }: {
   site?: { wa_number?: string };
   stats: HubStats;
   featuredMeets: FeaturedMeet[];
+  cmsHero?: Partial<MainHeroConfig>;
+  cmsEcosystem?: Partial<MainEcosystemConfig>;
+  cmsSteps?: Partial<MainStepsConfig>;
+  cmsServices?: Partial<MainServicesBannerConfig>;
+  cmsFaqs?: MainFaqItem[];
 }) {
+  const hero = { ...DEFAULT_MAIN_HERO, ...(cmsHero || {}) };
+  const eco = { ...DEFAULT_MAIN_ECOSYSTEM, ...(cmsEcosystem || {}) };
+  const stepsCfg = { ...DEFAULT_MAIN_STEPS, ...(cmsSteps || {}), steps: cmsSteps?.steps?.length ? cmsSteps.steps : DEFAULT_MAIN_STEPS.steps };
+  const svcCfg = {
+    ...DEFAULT_MAIN_SERVICES,
+    ...(cmsServices || {}),
+    services: cmsServices?.services?.length ? cmsServices.services : DEFAULT_MAIN_SERVICES.services,
+    banner_chips: cmsServices?.banner_chips?.length ? cmsServices.banner_chips : DEFAULT_MAIN_SERVICES.banner_chips,
+  };
+  const faqList = cmsFaqs && cmsFaqs.length > 0 ? cmsFaqs : DEFAULT_MAIN_FAQS;
   const [slideIdx, setSlideIdx] = useState<0 | 1>(1);
   const [autoSlide, setAutoSlide] = useState(true);
   const [rankTab, setRankTab] = useState<"swimmer" | "medal">("swimmer");
@@ -180,49 +212,49 @@ export function MainPublicHomeClient({
             {slideIdx === 1 ? (
               <div>
                 <div style={{ fontSize: 12, fontWeight: 700, color: "#0284c7", marginBottom: 10 }}>
-                  Slide 02 · ClickCore Club · Software Manajemen Klub &nbsp;
-                  <span style={{ color: "#c2410c", fontWeight: 800 }}>Mulai Rp 15rb/atlet/bln</span>
+                  {hero.slide2_badge} &nbsp;
+                  <span style={{ color: "#c2410c", fontWeight: 800 }}>{hero.slide2_price_hint}</span>
                 </div>
                 <h1 style={{ fontSize: "clamp(1.8rem, 3.4vw, 2.55rem)", fontWeight: 900, lineHeight: 1.15, margin: "0 0 14px", letterSpacing: "-0.025em" }}>
-                  Kelola Master Atlet, Time Trial, Raport Resmi &amp; Kas Klub Dalam Satu Layar
+                  {hero.slide2_title}
                 </h1>
                 <p style={{ fontSize: 14.5, color: "#475569", lineHeight: 1.65, margin: "0 0 16px" }}>
-                  ClickCore Club merapikan data pembinaan klub renang dari hulu ke hilir—verifikasi berkas KU I–V, pencatatan Time Trial vs Target Klub, cetak raport evaluasi A4, hingga payroll pelatih dan halaman resmi Club Associate.
+                  {hero.slide2_desc}
                 </p>
                 <div style={{ display: "flex", gap: 16, flexWrap: "wrap", fontSize: 12, color: "#334155", marginBottom: 18 }}>
-                  <span>✓ Master Atlet KU I–V, Time Trial &amp; Raport A4</span>
-                  <span>✓ Terhubung otomatis ke klasemen &amp; Club Community</span>
+                  <span>✓ {hero.slide2_bullet1}</span>
+                  <span>✓ {hero.slide2_bullet2}</span>
                 </div>
                 <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
                   <Link href="/club" className="cc-btn" style={{ padding: "10px 18px", borderRadius: 999, background: "#072238", color: "#fff", textDecoration: "none", fontSize: 13, fontWeight: 700 }}>
-                    ClickCore Club →
+                    {hero.slide2_cta_primary}
                   </Link>
                   <Link href="/signup" className="cc-btn" style={{ padding: "10px 18px", borderRadius: 999, background: "#0284c7", color: "#fff", textDecoration: "none", fontSize: 13, fontWeight: 700 }}>
-                    Daftarkan Club
+                    {hero.slide2_cta_secondary}
                   </Link>
                 </div>
               </div>
             ) : (
               <div>
                 <div style={{ fontSize: 12, fontWeight: 700, color: "#0284c7", marginBottom: 10 }}>
-                  Slide 01 · ClickCore Hub · Portal Kejuaraan &amp; Klasemen Akuatik
+                  {hero.slide1_badge}
                 </div>
                 <h1 style={{ fontSize: "clamp(1.8rem, 3.4vw, 2.55rem)", fontWeight: 900, lineHeight: 1.15, margin: "0 0 14px", letterSpacing: "-0.025em" }}>
-                  Agenda Kejuaraan, Klasemen Waktu &amp; Operasional Lomba Terpadu
+                  {hero.slide1_title}
                 </h1>
                 <p style={{ fontSize: 14.5, color: "#475569", lineHeight: 1.65, margin: "0 0 16px" }}>
-                  Menghubungkan atlet, pelatih, penonton, dan panitia perlombaan dalam satu layar: dari pendaftaran online dan heat center-out hingga papan skor arena dan klasemen catatan waktu resmi.
+                  {hero.slide1_desc}
                 </p>
                 <div style={{ display: "flex", gap: 16, flexWrap: "wrap", fontSize: 12, color: "#334155", marginBottom: 18 }}>
-                  <span>✓ Heat Center-Out 3–12 Lintasan</span>
-                  <span>✓ Live Scoreboard &amp; E-Sertifikat QR</span>
+                  <span>✓ {hero.slide1_bullet1}</span>
+                  <span>✓ {hero.slide1_bullet2}</span>
                 </div>
                 <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
-                  <Link href="/tournament" className="cc-btn" style={{ padding: "10px 18px", borderRadius: 999, background: "#072238", color: "#fff", textDecoration: "none", fontSize: 13, fontWeight: 700 }}>
-                    ClickCore Hub →
+                  <Link href="/hub" className="cc-btn" style={{ padding: "10px 18px", borderRadius: 999, background: "#072238", color: "#fff", textDecoration: "none", fontSize: 13, fontWeight: 700 }}>
+                    {hero.slide1_cta_primary}
                   </Link>
                   <Link href="/meets" className="cc-btn" style={{ padding: "10px 18px", borderRadius: 999, background: "#0284c7", color: "#fff", textDecoration: "none", fontSize: 13, fontWeight: 700 }}>
-                    Cari &amp; Daftar Lomba
+                    {hero.slide1_cta_secondary}
                   </Link>
                 </div>
               </div>
@@ -301,12 +333,12 @@ export function MainPublicHomeClient({
           </div>
 
           <div>
-            <div style={{ fontSize: 11, fontWeight: 800, color: "#0284c7" }}>JARINGAN EKOSISTEM AKUATIK · CLICKCORE.ID</div>
+            <div style={{ fontSize: 11, fontWeight: 800, color: "#0284c7" }}>{eco.badge}</div>
             <h2 style={{ fontSize: 22, fontWeight: 900, margin: "6px 0 10px" }}>
-              Satu Club Community Nasional untuk Klub, Atlet Binaan, dan Rekam Jejak Prestasi
+              {eco.title}
             </h2>
             <p style={{ fontSize: 13.5, color: "#64748b", lineHeight: 1.6, margin: "0 0 16px" }}>
-              Seluruh klub yang tergabung di clickcore.id mendapatkan halaman profil resmi, sinkronisasi otomatis data biodata dan kelompok umur atlet (KU I–V), kemudahan pengiriman kontingen lomba secara kolektif, hingga pencatatan rekor Personal Best (PB).
+              {eco.desc}
             </p>
             <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
               <Link href="/clubs" style={{ padding: "9px 16px", borderRadius: 999, background: "#072238", color: "#fff", textDecoration: "none", fontSize: 12.5, fontWeight: 700 }}>Jelajahi Komunitas</Link>
@@ -318,28 +350,24 @@ export function MainPublicHomeClient({
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", gap: 18, marginTop: 18 }}>
           <div style={{ background: "#fff", border: "1px solid #e2e8f0", borderRadius: 18, padding: 22, display: "flex", flexDirection: "column", justifyContent: "space-between" }}>
             <div>
-              <div style={{ fontSize: 11, fontWeight: 800, color: "#c2410c" }}>KLASEMEN TERBUKA</div>
-              <h3 style={{ fontSize: 19, fontWeight: 800, margin: "6px 0 8px" }}>Peringkat &amp; Selisih Waktu Lintas Kejuaraan</h3>
-              <p style={{ fontSize: 13, color: "#64748b", lineHeight: 1.6 }}>
-                Bandingkan catatan waktu terbaik perenang Putra/Putri berdasarkan Turnamen Resmi maupun Time Trial klub lengkap dengan selisih detik antar seri.
-              </p>
+              <div style={{ fontSize: 11, fontWeight: 800, color: "#c2410c" }}>{eco.card1_badge}</div>
+              <h3 style={{ fontSize: 19, fontWeight: 800, margin: "6px 0 8px" }}>{eco.card1_title}</h3>
+              <p style={{ fontSize: 13, color: "#64748b", lineHeight: 1.6 }}>{eco.card1_desc}</p>
             </div>
             <Link href="/rankings" style={{ display: "inline-block", width: "fit-content", marginTop: 12, padding: "9px 16px", borderRadius: 999, background: "#072238", color: "#fff", textDecoration: "none", fontSize: 12.5, fontWeight: 700 }}>
-              Cek Tabel Klasemen →
+              {eco.card1_cta}
             </Link>
           </div>
 
           <div style={{ background: "linear-gradient(135deg, #0284c7, #0369a1)", color: "#fff", borderRadius: 18, padding: 22, display: "flex", flexDirection: "column", justifyContent: "space-between" }}>
             <div>
-              <div style={{ fontSize: 11, fontWeight: 800, color: "#bae6fd" }}>KLUB MITRA NASIONAL</div>
-              <h3 style={{ fontSize: 19, fontWeight: 800, margin: "6px 0 8px" }}>Daftarkan Club &amp; Sinkronkan Atlet ke Tabel Resmi</h3>
-              <p style={{ fontSize: 13, color: "#e0f2fe", lineHeight: 1.6 }}>
-                Tampilkan profil klub di Club Community nasional, sinkronkan nama atlet ke papan klasemen resmi, dan permudah pendaftaran kontingen lomba.
-              </p>
+              <div style={{ fontSize: 11, fontWeight: 800, color: "#bae6fd" }}>{eco.card2_badge}</div>
+              <h3 style={{ fontSize: 19, fontWeight: 800, margin: "6px 0 8px" }}>{eco.card2_title}</h3>
+              <p style={{ fontSize: 13, color: "#e0f2fe", lineHeight: 1.6 }}>{eco.card2_desc}</p>
             </div>
             <div style={{ display: "flex", gap: 10, marginTop: 12 }}>
-              <Link href="/signup" style={{ padding: "9px 16px", borderRadius: 999, background: "#fff", color: "#0284c7", textDecoration: "none", fontSize: 12.5, fontWeight: 800 }}>+ Daftar Club</Link>
-              <Link href="/clubs" style={{ padding: "9px 16px", borderRadius: 999, background: "rgba(255,255,255,0.16)", color: "#fff", textDecoration: "none", fontSize: 12.5, fontWeight: 700 }}>Komunitas</Link>
+              <Link href="/signup" style={{ padding: "9px 16px", borderRadius: 999, background: "#fff", color: "#0284c7", textDecoration: "none", fontSize: 12.5, fontWeight: 800 }}>{eco.card2_cta1}</Link>
+              <Link href="/clubs" style={{ padding: "9px 16px", borderRadius: 999, background: "rgba(255,255,255,0.16)", color: "#fff", textDecoration: "none", fontSize: 12.5, fontWeight: 700 }}>{eco.card2_cta2}</Link>
             </div>
           </div>
         </div>
@@ -349,9 +377,9 @@ export function MainPublicHomeClient({
       <section style={{ maxWidth: 1200, margin: "0 auto", padding: "2.5rem 1.5rem" }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", flexWrap: "wrap", gap: 14, marginBottom: 18 }}>
           <div>
-            <div style={{ fontSize: 11, fontWeight: 800, color: "#0284c7" }}>PROSEDURAL PENDAFTARAN END-TO-END</div>
-            <h2 style={{ fontSize: 26, fontWeight: 900, margin: "6px 0 4px" }}>4 Langkah Mudah Hingga Club Anda Resmi Aktif</h2>
-            <p style={{ margin: 0, fontSize: 13, color: "#64748b" }}>Setiap pengajuan klub melewati verifikasi prefix kode unik oleh HQ agar rekam jejak atlet tetap valid.</p>
+            <div style={{ fontSize: 11, fontWeight: 800, color: "#0284c7" }}>{stepsCfg.badge}</div>
+            <h2 style={{ fontSize: 26, fontWeight: 900, margin: "6px 0 4px" }}>{stepsCfg.title}</h2>
+            <p style={{ margin: 0, fontSize: 13, color: "#64748b" }}>{stepsCfg.subtitle}</p>
           </div>
           <div style={{ display: "flex", gap: 8 }}>
             <Link href="/signup" style={{ padding: "9px 16px", borderRadius: 999, background: "#0284c7", color: "#fff", textDecoration: "none", fontSize: 12.5, fontWeight: 700 }}>Daftarkan Club</Link>
@@ -360,12 +388,7 @@ export function MainPublicHomeClient({
         </div>
 
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(230px, 1fr))", gap: 14 }}>
-          {[
-            { no: "LANGKAH 01", badge: "PIC / Pengurus Club", title: "Isi Profil Club & Pilih Skema", desc: "Lengkapi nama klub, kode singkatan unik (Prefix ID atlet), data Pelatih Kepala, kontak WA PIC, dan pilih paket." },
-            { no: "LANGKAH 02", badge: "Otomatis oleh Sistem", title: "Terbit Kode Tracking Pengajuan", desc: "Sistem langsung menerbitkan Kode Tracking resmi (CLB-REG-XXXX) beserta tiket pengajuan." },
-            { no: "LANGKAH 03", badge: "Owner HQ ClickCore", title: "Verifikasi Internal HQ", desc: "Tim HQ meninjau keabsahan profil klub serta keunikan Prefix Kode agar ID atlet lintas klub tidak bentrok." },
-            { no: "LANGKAH 04", badge: "Admin Club Aktif", title: "Publikasi & Akses Workspace", desc: "Status berubah Terverifikasi. Profil klub tampil di Club Community & Workspace Admin siap dipakai." },
-          ].map((step) => (
+          {stepsCfg.steps.map((step) => (
             <div key={step.no} style={{ background: "#fff", border: "1px solid #e2e8f0", borderRadius: 16, padding: 18 }}>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 10 }}>
                 <span style={{ fontSize: 10.5, fontWeight: 800, color: "#64748b" }}>{step.no}</span>
@@ -555,44 +578,53 @@ export function MainPublicHomeClient({
       {/* 7. 3 LAYANAN EKOSISTEM */}
       <section style={{ maxWidth: 1200, margin: "0 auto", padding: "2.5rem 1.5rem" }}>
         <div style={{ marginBottom: 18 }}>
-          <div style={{ fontSize: 11, fontWeight: 800, color: "#0284c7" }}>Layanan Kami · clickcore.id</div>
-          <h2 style={{ fontSize: 26, fontWeight: 900, margin: "4px 0 0" }}>Dukungan Ekosistem untuk EO, Klub Mitra &amp; Atlet Mandiri</h2>
+          <div style={{ fontSize: 11, fontWeight: 800, color: "#0284c7" }}>{svcCfg.services_badge}</div>
+          <h2 style={{ fontSize: 26, fontWeight: 900, margin: "4px 0 0" }}>{svcCfg.services_title}</h2>
         </div>
 
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(290px, 1fr))", gap: 18 }}>
-          <div style={{ background: "#fff", border: "1px solid #e2e8f0", borderRadius: 18, padding: 22, display: "flex", flexDirection: "column", justifyContent: "space-between" }}>
-            <div>
-              <div style={{ fontSize: 11, fontWeight: 800, color: "#0284c7" }}>Layanan 01 · EO &amp; Panitia</div>
-              <h3 style={{ fontSize: 18, fontWeight: 800, margin: "8px 0" }}>Manajemen Klasemen &amp; Turnamen</h3>
-              <p style={{ fontSize: 13, color: "#64748b", lineHeight: 1.6 }}>Kelola registrasi peserta, seri Center-Out, meja juri, live scoreboard arena, dan papan klasemen terbuka.</p>
-            </div>
-            <div style={{ display: "grid", gap: 8, marginTop: 14 }}>
-              <Link href="/tournament" style={{ textAlign: "center", padding: "10px", borderRadius: 999, background: "#072238", color: "#fff", textDecoration: "none", fontSize: 12.5, fontWeight: 700 }}>Pelajari ClickCore Hub →</Link>
-            </div>
-          </div>
-
-          <div style={{ background: "linear-gradient(160deg, #072238, #0284c7)", color: "#fff", borderRadius: 18, padding: 22, display: "flex", flexDirection: "column", justifyContent: "space-between" }}>
-            <div>
-              <div style={{ fontSize: 11, fontWeight: 800, color: "#bae6fd" }}>Layanan 02 · Club Associate</div>
-              <h3 style={{ fontSize: 18, fontWeight: 800, margin: "8px 0" }}>Kemitraan Klub (Club Associate)</h3>
-              <p style={{ fontSize: 13, color: "#e0f2fe", lineHeight: 1.6 }}>Klub mitra mendapat landing page resmi di clickcore.id, eksposur Club Community, serta koneksi data atlet.</p>
-            </div>
-            <div style={{ display: "grid", gap: 8, marginTop: 14 }}>
-              <Link href="/signup" style={{ textAlign: "center", padding: "10px", borderRadius: 999, background: "#fff", color: "#0284c7", textDecoration: "none", fontSize: 12.5, fontWeight: 800 }}>+ Daftarkan Club Mitra</Link>
-              <Link href="/club" style={{ textAlign: "center", padding: "10px", borderRadius: 999, background: "rgba(255,255,255,0.16)", color: "#fff", textDecoration: "none", fontSize: 12.5, fontWeight: 700 }}>Pelajari ClickCore Club</Link>
-            </div>
-          </div>
-
-          <div style={{ background: "#fff", border: "1px solid #e2e8f0", borderRadius: 18, padding: 22, display: "flex", flexDirection: "column", justifyContent: "space-between" }}>
-            <div>
-              <div style={{ fontSize: 11, fontWeight: 800, color: "#c2410c" }}>Layanan 03 · Atlet Associate</div>
-              <h3 style={{ fontSize: 18, fontWeight: 800, margin: "8px 0" }}>Kemitraan Atlet (Atlet Associate)</h3>
-              <p style={{ fontSize: 13, color: "#64748b", lineHeight: 1.6 }}>Untuk perenang mandiri yang belum terikat klub. Dapatkan profil resmi, rekam PB, dan daftar kejuaraan terbuka.</p>
-            </div>
-            <div style={{ display: "grid", gap: 8, marginTop: 14 }}>
-              <Link href="/layanan/kemitraan-atlet" style={{ textAlign: "center", padding: "10px", borderRadius: 999, background: "#ea580c", color: "#fff", textDecoration: "none", fontSize: 12.5, fontWeight: 700 }}>Daftar Profil Atlet Mandiri</Link>
-            </div>
-          </div>
+          {svcCfg.services.map((sv, idx) => {
+            const isMiddle = idx === 1;
+            const isLast = idx === 2;
+            return (
+              <div
+                key={idx}
+                style={{
+                  background: isMiddle ? "linear-gradient(160deg, #072238, #0284c7)" : "#fff",
+                  color: isMiddle ? "#fff" : "#0f172a",
+                  border: isMiddle ? "none" : "1px solid #e2e8f0",
+                  borderRadius: 18,
+                  padding: 22,
+                  display: "flex",
+                  flexDirection: "column",
+                  justifyContent: "space-between",
+                }}
+              >
+                <div>
+                  <div style={{ fontSize: 11, fontWeight: 800, color: isMiddle ? "#bae6fd" : isLast ? "#c2410c" : "#0284c7" }}>{sv.badge}</div>
+                  <h3 style={{ fontSize: 18, fontWeight: 800, margin: "8px 0" }}>{sv.title}</h3>
+                  <p style={{ fontSize: 13, color: isMiddle ? "#e0f2fe" : "#64748b", lineHeight: 1.6 }}>{sv.desc}</p>
+                </div>
+                <div style={{ display: "grid", gap: 8, marginTop: 14 }}>
+                  <Link
+                    href={sv.href}
+                    style={{
+                      textAlign: "center",
+                      padding: "10px",
+                      borderRadius: 999,
+                      background: isMiddle ? "#fff" : isLast ? "#ea580c" : "#072238",
+                      color: isMiddle ? "#0284c7" : "#fff",
+                      textDecoration: "none",
+                      fontSize: 12.5,
+                      fontWeight: isMiddle ? 800 : 700,
+                    }}
+                  >
+                    {sv.cta}
+                  </Link>
+                </div>
+              </div>
+            );
+          })}
         </div>
       </section>
 
@@ -601,24 +633,15 @@ export function MainPublicHomeClient({
         <div style={{ background: "#fff", border: "1px solid #e2e8f0", borderRadius: 20, padding: "2rem" }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 12, marginBottom: 16 }}>
             <div>
-              <div style={{ fontSize: 11, fontWeight: 800, color: "#c2410c" }}>MANAJEMEN TURNAMEN TERPADU · CLICKCORE HUB</div>
-              <h2 style={{ fontSize: 24, fontWeight: 900, margin: "4px 0 4px" }}>Gelar Fun Swim, Internal Meet, General Competition, hingga Festival Nasional</h2>
-              <p style={{ margin: 0, fontSize: 13, color: "#64748b" }}>Satu platform siap pakai untuk segala skala perlombaan (3–12 lintasan, Single &amp; Dual-Pool).</p>
+              <div style={{ fontSize: 11, fontWeight: 800, color: "#c2410c" }}>{svcCfg.banner_badge}</div>
+              <h2 style={{ fontSize: 24, fontWeight: 900, margin: "4px 0 4px" }}>{svcCfg.banner_title}</h2>
+              <p style={{ margin: 0, fontSize: 13, color: "#64748b" }}>{svcCfg.banner_subtitle}</p>
             </div>
-            <Link href="/tournament" style={{ padding: "8px 14px", borderRadius: 999, border: "1px solid #cbd5e1", color: "#0f172a", textDecoration: "none", fontSize: 12.5, fontWeight: 700 }}>Lihat Alur Kerja Hub →</Link>
+            <Link href="/hub" style={{ padding: "8px 14px", borderRadius: 999, border: "1px solid #cbd5e1", color: "#0f172a", textDecoration: "none", fontSize: 12.5, fontWeight: 700 }}>Lihat Alur Kerja Hub →</Link>
           </div>
 
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: 10, marginBottom: 18 }}>
-            {[
-              "Daftar Online: Klub & Atlet Mandiri terverifikasi",
-              "Heat Center-Out: Seeding 3–12 line & estafet",
-              "Timer 6-Slip: Meja juri digital & audit TD",
-              "QRIS & WA Bot: Tagihan kolektif & info PIC",
-              "Live Scoreboard: Layar LED arena real-time",
-              "Klasemen Liga: Poin klub & juara umum",
-              "E-Sertifikat QR: Piagam & sync PB otomatis",
-              "Sponsor & Tim: Kop acara & pendampingan",
-            ].map((item) => (
+            {svcCfg.banner_chips.map((item) => (
               <div key={item} style={{ padding: "10px 12px", borderRadius: 10, background: "#f8fafc", border: "1px solid #e2e8f0", fontSize: 12.5, fontWeight: 600 }}>
                 ✓ {item}
               </div>
@@ -627,9 +650,9 @@ export function MainPublicHomeClient({
 
           <div style={{ background: "linear-gradient(135deg, #072238, #0c395c)", color: "#fff", borderRadius: 16, padding: "1.5rem", display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 14 }}>
             <div>
-              <div style={{ fontSize: 10.5, fontWeight: 800, color: "#7dd3fc" }}>SKEMA FLEKSIBEL · TANPA PAKET KAKU</div>
-              <strong style={{ fontSize: 18 }}>Yuk Diskusikan Konsep &amp; Kebutuhan Event Renang Anda</strong>
-              <div style={{ fontSize: 12.5, color: "#cbd5e1", marginTop: 4 }}>Siapkan perkiraan tanggal, jumlah lintasan, dan estimasi peserta untuk penawaran terbaik.</div>
+              <div style={{ fontSize: 10.5, fontWeight: 800, color: "#7dd3fc" }}>{svcCfg.wa_box_badge}</div>
+              <strong style={{ fontSize: 18 }}>{svcCfg.wa_box_title}</strong>
+              <div style={{ fontSize: 12.5, color: "#cbd5e1", marginTop: 4 }}>{svcCfg.wa_box_desc}</div>
             </div>
             <div style={{ display: "flex", gap: 10 }}>
               <a href={waHref("Halo Tim ClickCore Hub, saya ingin diskusi penyelenggaraan event renang.")} target="_blank" rel="noreferrer" style={{ padding: "9px 16px", borderRadius: 999, background: "#0ea5e9", color: "#fff", textDecoration: "none", fontSize: 12.5, fontWeight: 700 }}>Diskusi WA</a>
@@ -647,7 +670,7 @@ export function MainPublicHomeClient({
           <p style={{ margin: 0, fontSize: 13, color: "#64748b" }}>Penjelasan ringkas mengenai alur verifikasi, paket layanan, dan integrasi klasemen.</p>
         </div>
         <div style={{ display: "grid", gap: 10 }}>
-          {DEFAULT_FAQS.map((f, idx) => {
+          {faqList.map((f, idx) => {
             const open = openFaq === idx;
             return (
               <div key={idx} style={{ background: open ? "#f0f9ff" : "#fff", border: `1px solid ${open ? "#bae6fd" : "#e2e8f0"}`, borderRadius: 14, overflow: "hidden" }}>
