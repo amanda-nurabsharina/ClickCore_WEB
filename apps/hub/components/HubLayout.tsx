@@ -2,19 +2,16 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import React, { useEffect, useState } from "react";
+import React, { useEffect } from "react";
 
 export function HubLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
-  const [openMenu, setOpenMenu] = useState<"produk" | "layanan" | null>(null);
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "smooth" });
-    setOpenMenu(null);
   }, [pathname]);
 
   function handleNavClick() {
-    setOpenMenu(null);
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
@@ -27,7 +24,6 @@ export function HubLayout({ children }: { children: React.ReactNode }) {
         color: "#0f172a",
         background: "#f8fafc",
       }}
-      onClick={() => openMenu && setOpenMenu(null)}
     >
       {/* TOPBAR (Tanpa tombol Masuk Portal) */}
       <header
@@ -127,110 +123,6 @@ export function HubLayout({ children }: { children: React.ReactNode }) {
               }}
             >
               ClickCore Club
-            </Link>
-
-            {/* Layanan Kami Dropdown */}
-            <div style={{ position: "relative" }} onClick={(e) => e.stopPropagation()}>
-              <button
-                type="button"
-                onClick={() => setOpenMenu(openMenu === "layanan" ? null : "layanan")}
-                className="cc-nav-link"
-                style={{
-                  background: "none",
-                  border: "none",
-                  padding: 0,
-                  fontSize: 14,
-                  fontWeight: 600,
-                  color: openMenu === "layanan" ? "#0284c7" : "#334155",
-                  cursor: "pointer",
-                  display: "flex",
-                  alignItems: "center",
-                  gap: 4,
-                  fontFamily: "inherit",
-                }}
-              >
-                Layanan Kami <span style={{ fontSize: 11 }}>▾</span>
-              </button>
-              {openMenu === "layanan" && (
-                <div
-                  className="cc-dropdown"
-                  style={{
-                    position: "absolute",
-                    top: "calc(100% + 12px)",
-                    left: 0,
-                    width: 320,
-                    background: "#ffffff",
-                    border: "1px solid #e0f2fe",
-                    borderRadius: 16,
-                    padding: 10,
-                    boxShadow: "0 12px 32px rgba(15,23,42,0.1)",
-                    display: "grid",
-                    gap: 4,
-                  }}
-                >
-                  <Link
-                    href="/layanan/klasemen-turnamen"
-                    onClick={handleNavClick}
-                    className="cc-nav-link"
-                    style={{ display: "flex", gap: 12, padding: 10, borderRadius: 10, textDecoration: "none", color: "#0f172a" }}
-                  >
-                    <span style={{ fontSize: 18, color: "#0284c7" }}>🏆</span>
-                    <div>
-                      <div style={{ fontWeight: 700, fontSize: 14 }}>Manajemen Klasemen Turnamen</div>
-                      <div style={{ fontSize: 12, color: "#64748b" }}>Sistem lomba &amp; papan klasemen untuk EO</div>
-                    </div>
-                  </Link>
-                  <Link
-                    href="/layanan/kemitraan-klub"
-                    onClick={handleNavClick}
-                    className="cc-nav-link"
-                    style={{ display: "flex", gap: 12, padding: 10, borderRadius: 10, textDecoration: "none", color: "#0f172a" }}
-                  >
-                    <span style={{ fontSize: 18, color: "#0284c7" }}>🏟️</span>
-                    <div>
-                      <div style={{ fontWeight: 700, fontSize: 14 }}>Kemitraan Klub (Club Associate)</div>
-                      <div style={{ fontSize: 12, color: "#64748b" }}>Klub mitra dapat landing page resmi</div>
-                    </div>
-                  </Link>
-                  <Link
-                    href="/layanan/kemitraan-atlet"
-                    onClick={handleNavClick}
-                    className="cc-nav-link"
-                    style={{ display: "flex", gap: 12, padding: 10, borderRadius: 10, textDecoration: "none", color: "#0f172a" }}
-                  >
-                    <span style={{ fontSize: 18, color: "#ea580c" }}>🏅</span>
-                    <div>
-                      <div style={{ fontWeight: 700, fontSize: 14 }}>Kemitraan Atlet (Atlet Associate)</div>
-                      <div style={{ fontSize: 12, color: "#64748b" }}>Atlet mandiri profil resmi &amp; daftar lomba</div>
-                    </div>
-                  </Link>
-                </div>
-              )}
-            </div>
-
-            <Link
-              href="/clubs"
-              onClick={handleNavClick}
-              className="cc-nav-link"
-              style={{
-                color: pathname === "/clubs" ? "#0284c7" : "#334155",
-                textDecoration: "none",
-                fontWeight: pathname === "/clubs" ? 700 : 600,
-              }}
-            >
-              Club Community
-            </Link>
-            <Link
-              href="/pricing"
-              onClick={handleNavClick}
-              className="cc-nav-link"
-              style={{
-                color: pathname === "/pricing" ? "#0284c7" : "#334155",
-                textDecoration: "none",
-                fontWeight: pathname === "/pricing" ? 700 : 600,
-              }}
-            >
-              Penawaran
             </Link>
           </nav>
 
