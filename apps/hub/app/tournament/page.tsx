@@ -1,21 +1,38 @@
-import Link from "next/link";
 import { HubLayout } from "@/components/HubLayout";
+import { HubHomeClient } from "@/components/HubHomeClient";
 
-export default function TournamentProductPage() {
+export const dynamic = "force-dynamic";
+
+async function getHomeData() {
+  const apiUrl = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8080";
+  try {
+    const res = await fetch(`${apiUrl}/api/v1/public/hub/home`, { cache: "no-store" });
+    if (!res.ok) return null;
+    const json = await res.json();
+    return json?.success ? json.data : null;
+  } catch {
+    return null;
+  }
+}
+
+export default async function TournamentProductPage() {
+  const data = await getHomeData();
+  const stats = data?.stats || { clubs: 0, athletes: 0, meets: 0, official_results: 0 };
+  const featuredMeets = data?.featured_meets || [];
+  const sections: Array<{ section_code: string; content_payload?: unknown }> = data?.sections || [];
+
+  const compSec = sections.find((s) => s.section_code === "hub_comparison");
+  const faqSec = sections.find((s) => s.section_code === "hub_faq");
+
   return (
     <HubLayout>
-      <section style={{ maxWidth: 960, margin: "0 auto", padding: "4rem 2rem" }}>
-        <div style={{ fontSize: 12, fontWeight: 800, color: "#0284c7" }}>SAAS MEET MANAGEMENT KEJUARAAN</div>
-        <h1 style={{ fontSize: 36, fontWeight: 900, margin: "8px 0 14px" }}>ClickCore Turnamen</h1>
-        <p style={{ fontSize: 16, color: "#475569", lineHeight: 1.7 }}>
-          Kelola kejuaraan renang tingkat klub, kota, provinsi, hingga nasional: setup nomor lomba, pendaftaran online &amp; team entry dari klub, verifikasi bayar, buku acara otomatis, input hasil lomba real-time, e-sertifikat, dan publikasi otomatis ke ranking ClickCore Hub.
-        </p>
-        <div style={{ marginTop: 24 }}>
-          <Link href="/pricing" style={{ padding: "12px 22px", borderRadius: 10, background: "#0284c7", color: "#fff", textDecoration: "none", fontWeight: 700 }}>
-            Lihat Paket Penyelenggara
-          </Link>
-        </div>
-      </section>
+      <HubHomeClient
+        site={data?.site}
+        stats={stats}
+        featuredMeets={featuredMeets}
+        cmsComparison={Array.isArray(compSec?.content_payload) ? compSec.content_payload : undefined}
+        cmsFaqs={Array.isArray(faqSec?.content_payload) ? faqSec.content_payload : undefined}
+      />
     </HubLayout>
   );
 }

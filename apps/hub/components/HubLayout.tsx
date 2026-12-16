@@ -103,72 +103,31 @@ export function HubLayout({ children }: { children: React.ReactNode }) {
               Beranda
             </Link>
 
-            {/* Produk Dropdown */}
-            <div style={{ position: "relative" }} onClick={(e) => e.stopPropagation()}>
-              <button
-                type="button"
-                onClick={() => setOpenMenu(openMenu === "produk" ? null : "produk")}
-                className="cc-nav-link"
-                style={{
-                  background: "none",
-                  border: "none",
-                  padding: 0,
-                  fontSize: 14,
-                  fontWeight: 600,
-                  color: openMenu === "produk" ? "#0284c7" : "#334155",
-                  cursor: "pointer",
-                  display: "flex",
-                  alignItems: "center",
-                  gap: 4,
-                  fontFamily: "inherit",
-                }}
-              >
-                Produk <span style={{ fontSize: 11 }}>▾</span>
-              </button>
-              {openMenu === "produk" && (
-                <div
-                  className="cc-dropdown"
-                  style={{
-                    position: "absolute",
-                    top: "calc(100% + 12px)",
-                    left: 0,
-                    width: 290,
-                    background: "#ffffff",
-                    border: "1px solid #e0f2fe",
-                    borderRadius: 16,
-                    padding: 10,
-                    boxShadow: "0 12px 32px rgba(15,23,42,0.1)",
-                    display: "grid",
-                    gap: 4,
-                  }}
-                >
-                  <Link
-                    href="/tournament"
-                    onClick={handleNavClick}
-                    className="cc-nav-link"
-                    style={{ display: "flex", gap: 12, padding: 10, borderRadius: 10, textDecoration: "none", color: "#0f172a" }}
-                  >
-                    <span style={{ fontSize: 18, color: "#0284c7" }}>🏆</span>
-                    <div>
-                      <div style={{ fontWeight: 700, fontSize: 14 }}>ClickCore Hub</div>
-                      <div style={{ fontSize: 12, color: "#64748b" }}>Halaman Turnamen &amp; Operasional Lomba</div>
-                    </div>
-                  </Link>
-                  <Link
-                    href="/club"
-                    onClick={handleNavClick}
-                    className="cc-nav-link"
-                    style={{ display: "flex", gap: 12, padding: 10, borderRadius: 10, textDecoration: "none", color: "#0f172a" }}
-                  >
-                    <span style={{ fontSize: 18, color: "#0284c7" }}>⚙️</span>
-                    <div>
-                      <div style={{ fontWeight: 700, fontSize: 14 }}>ClickCore Club</div>
-                      <div style={{ fontSize: 12, color: "#64748b" }}>Halaman Manajemen Klub &amp; Akademi</div>
-                    </div>
-                  </Link>
-                </div>
-              )}
-            </div>
+            <Link
+              href="/hub"
+              onClick={handleNavClick}
+              className="cc-nav-link"
+              style={{
+                color: pathname === "/hub" || pathname === "/tournament" ? "#0284c7" : "#334155",
+                textDecoration: "none",
+                fontWeight: pathname === "/hub" || pathname === "/tournament" ? 700 : 600,
+              }}
+            >
+              ClickCore Hub
+            </Link>
+
+            <Link
+              href="/club"
+              onClick={handleNavClick}
+              className="cc-nav-link"
+              style={{
+                color: pathname === "/club" ? "#0284c7" : "#334155",
+                textDecoration: "none",
+                fontWeight: pathname === "/club" ? 700 : 600,
+              }}
+            >
+              ClickCore Club
+            </Link>
 
             {/* Layanan Kami Dropdown */}
             <div style={{ position: "relative" }} onClick={(e) => e.stopPropagation()}>
