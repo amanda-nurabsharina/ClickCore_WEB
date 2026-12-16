@@ -105,9 +105,19 @@ async function fetchClubSite(host: string): Promise<PublicSitePayload | null> {
   }
 }
 
-export default async function ClubSitePage() {
+export default async function ClubSitePage({
+  searchParams,
+}: {
+  searchParams?: Promise<{ club?: string }>;
+}) {
+  const sp = searchParams ? await searchParams : undefined;
   const hdrs = await headers();
-  const host = hdrs.get("x-tenant-host") || hdrs.get("host") || "";
+  let host = hdrs.get("x-tenant-host") || hdrs.get("host") || "";
+  if (sp?.club) {
+    host = `${sp.club}.clickcore.id`;
+  } else if (host.startsWith("localhost") || host.startsWith("127.0.0.1")) {
+    host = "masc.clickcore.id";
+  }
   const data = await fetchClubSite(host);
 
   if (!data) {
